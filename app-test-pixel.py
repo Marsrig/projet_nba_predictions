@@ -2602,7 +2602,7 @@ if not a_venir.empty:
 st.markdown(
     "<nav class='brand'><span>PRONOS<b>/</b>NBA</span><span>Stats + Kelly + Forme</span></nav>"
     f"<header class='hero'><div class='hero-copy'><span class='hero-kicker'>PRONOS NBA · TABLEAU DE BORD</span>"
-    "<h1>Matchs du soir <em>({n_next})</em></h1>"
+    f"<h1>Matchs du soir <em>({n_next})</em></h1>"
     "<p>Le bilan de tes pronostics, les probabilités et la prochaine soirée — dans un tableau de bord lisible.</p></div>"
     "<div class='warn'><strong>Les paris comportent des risques.</strong> "
     "Les cotes sont construites pour avantager les bookmakers sur la durée. Ici, c'est un projet de statistiques, pas des conseils. "
