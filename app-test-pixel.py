@@ -1810,10 +1810,13 @@ def match_state(row: pd.Series, games_meta: dict) -> str:
     sid = _text(meta.get("status_id")) if meta else ""
     status_text = normalize_flag(meta.get("status_text")) if meta else ""
     settled = _has_settled_result(row)
+    start = pd.to_datetime(meta.get("start_utc", "") if meta else "", errors="coerce", utc=True)
+    now_utc = pd.Timestamp.now(tz="UTC")
 
+    if pd.notna(start) and start > now_utc and not settled:
+        return "scheduled"
     if sid in SCHEDULED_STATUS_IDS:
-        start = pd.to_datetime(meta.get("start_utc", ""), errors="coerce", utc=True)
-        return "live" if pd.notna(start) and start <= pd.Timestamp.now(tz="UTC") else "scheduled"
+        return "live" if pd.notna(start) and start <= now_utc else "scheduled"
     if sid in LIVE_STATUS_IDS:
         return "live"
     if sid in FINAL_STATUS_IDS or "FINAL" in status_text:
@@ -2586,8 +2589,16 @@ last5_html = last_five_dots_html(df_ana, games_meta)
 TEAM_FORM = team_form_map(df_ana, games_meta, n=5)
 B2B_MAP = b2b_set(df_ana)
 
-a_venir = df_ana[df_ana.apply(lambda r: is_not_started(r, games_meta), axis=1)].drop_duplicates(["Date", "Match"])
-n_next = int((a_venir["Date"] == a_venir["Date"].min()).sum()) if len(a_venir) else 0
+a_venir = (
+    df_ana[df_ana.apply(lambda r: is_not_started(r, games_meta), axis=1)]
+    .dropna(subset=["Date_dt"])
+    .drop_duplicates(["Date", "Match"])
+    .copy()
+)
+n_next = 0
+if not a_venir.empty:
+    prochaine_soiree = a_venir["Date_dt"].dt.date.min()
+    n_next = int((a_venir["Date_dt"].dt.date == prochaine_soiree).sum())
 st.markdown(
     "<nav class='brand'><span>PRONOS<b>/</b>NBA</span><span>Stats + Kelly + Forme</span></nav>"
     f"<header class='hero'><div class='hero-copy'><span class='hero-kicker'>PRONOS NBA · TABLEAU DE BORD</span>"
