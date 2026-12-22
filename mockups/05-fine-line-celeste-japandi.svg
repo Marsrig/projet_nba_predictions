@@ -21,20 +21,20 @@
 <g class="fade">
   <text x="48" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#2A2320">La soirée NBA,</text>
   <text x="48" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#2A2320">en douceur.</text>
-  <path d="M48 205 H210" stroke="#E8702A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M48 205 C90 200 150 210 210 204" stroke="#E8702A" stroke-width="3" stroke-linecap="round"/>
   <text x="48" y="235" font-family="Inter, Arial, sans-serif" font-size="16" fill="#6E6258">Un tableau de bord lisible, organique et céleste.</text>
 </g>
-<g class="draw" fill="none" stroke="#5B21A6" stroke-width="2" opacity="0.28">
-  <circle cx="700" cy="150" r="70"/>
+<g class="draw" fill="none" stroke="#5B21A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+  <path d="M700 80 C758 78 774 142 742 190 C710 238 638 232 622 176 C606 120 650 74 706 82 C738 86 754 108 750 136"/>
 </g>
-<g class="draw" fill="none" stroke="#5B21A6" stroke-width="2">
-  <rect x="620" y="110" width="120" height="80" rx="4"/>
-  <rect x="655" y="135" width="50" height="35" stroke="#E8702A"/>
-  <path d="M620 190 H740" stroke="#E8702A" stroke-width="4" stroke-linecap="round"/>
-  <path d="M635 190 L645 250 M665 190 L670 250 M695 190 L695 250 M725 190 L720 250" stroke="#A499A9"/>
+<g class="draw" fill="none" stroke="#5B21A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M628 112 C660 104 710 106 736 116 C748 122 746 164 738 184 C710 192 660 190 630 184 C618 178 616 132 628 112 Z"/>
+  <path d="M660 138 C675 132 695 134 704 140 C710 152 708 164 700 170 C682 174 664 172 656 164 C650 154 652 144 660 138 Z" stroke="#E8702A"/>
+  <path d="M620 190 C650 184 710 184 740 190" stroke="#E8702A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M635 190 C640 215 642 235 645 250 M665 190 C666 215 668 235 670 250 M695 190 C695 215 695 235 695 250 M725 190 C720 215 718 235 720 250 M642 220 C665 228 700 228 722 220" stroke="#A499A9"/>
 </g>
-<g class="draw" fill="none" stroke="#E8702A" stroke-width="2">
-  <circle cx="560" cy="220" r="28"/>
+<g class="draw" fill="none" stroke="#E8702A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M560 192 C578 192 590 204 588 222 C586 240 574 250 556 248 C538 246 528 234 532 216 C534 202 544 192 560 192 Z"/>
   <path d="M532 220 H588 M560 192 V248 M540 202 C565 214 565 226 540 238 M580 202 C555 214 555 226 580 238"/>
 </g>
 <g class="float" fill="none" stroke="#C4A96E" stroke-width="2" stroke-linecap="round">
@@ -45,19 +45,19 @@
   <path d="M660 278 C675 262 695 262 710 278 C725 262 748 268 752 286 C735 296 680 296 660 278 Z"/>
 </g>
 <g class="fade">
-  <rect x="48" y="330" width="220" height="110" rx="24" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2"/>
+  <path d="M72 330 C128 326 208 328 252 334 C266 340 268 370 264 402 C260 430 244 438 212 436 C164 434 106 440 80 430 C62 424 58 398 62 366 C64 348 66 336 72 330 Z" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2" stroke-linejoin="round"/>
   <text x="68" y="362" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#6E6258">MATCHS</text>
   <text x="68" y="408" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#2A2320">12</text>
   <rect x="68" y="422" width="180" height="4" rx="2" fill="#E8702A"/>
-  <rect x="300" y="330" width="220" height="110" rx="24" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2"/>
+  <path d="M324 330 C380 326 460 328 504 334 C518 340 520 370 516 402 C512 430 496 438 464 436 C416 434 358 440 332 430 C314 424 310 398 314 366 C316 348 318 336 324 330 Z" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2" stroke-linejoin="round"/>
   <text x="320" y="362" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#6E6258">RÉUSSITE</text>
   <text x="320" y="408" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#2A2320">68,4 %</text>
   <rect x="320" y="422" width="180" height="4" rx="2" fill="#6D9A6B"/>
-  <rect x="552" y="330" width="220" height="110" rx="24" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2"/>
+  <path d="M576 330 C632 326 712 328 756 334 C770 340 772 370 768 402 C764 430 748 438 716 436 C668 434 610 440 584 430 C566 424 562 398 566 366 C568 348 570 336 576 330 Z" fill="#FFFDF8" stroke="#6B5A73" stroke-width="1.2" stroke-linejoin="round"/>
   <text x="572" y="362" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#6E6258">TENDANCE</text>
   <text x="572" y="408" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#2A2320">+3,2</text>
   <rect x="572" y="422" width="180" height="4" rx="2" fill="#C4A96E"/>
 </g>
-<text x="48" y="500" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6E6258">Fine line · organique · céleste discret</text>
+<text x="48" y="500" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6E6258">Traits souples · organique · céleste discret</text>
 <text x="48" y="524" font-family="Inter, Arial, sans-serif" font-size="12" fill="#8A7E72">Animations : tracé des lignes, flottement lent, hover doux.</text>
 </svg>
