@@ -713,6 +713,142 @@ details.card-drawer[open] .drawer-body { animation: drawerOpen 0.24s ease-out bo
   78% { transform:translateY(34px); opacity:1; }
   100% { transform:translateY(58px); opacity:0; }
 }
+
+.stApp {
+  background-color:var(--bg) !important;
+  background-image:linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),linear-gradient(90deg,color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.hero h1, .sec, .stApp h2, .stApp h3, .stat-value, .pick, .score-led, .brand span, .stButton button, [data-baseweb="tab"], .tbl th {
+  font-family:'Silkscreen', var(--font-mono) !important;
+}
+.hero h1 {
+  font-weight:700 !important;
+  font-size:clamp(1.35rem, 3vw, 2.15rem) !important;
+  line-height:1.35 !important;
+  letter-spacing:-.02em !important;
+  text-transform:uppercase;
+  text-shadow:3px 3px 0 color-mix(in srgb, var(--primary) 22%, transparent);
+  animation:pixelRise .5s steps(4,end) both;
+}
+.hero h1 em { color:var(--pending); }
+.sec, .stApp h2, .stApp h3 {
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  text-shadow:2px 2px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+  animation:pixelRise .4s steps(3,end) both;
+}
+.brand {
+  border:2px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.brand b { animation:pixelBlink 1.2s steps(2,end) infinite; }
+.poster, .poster.spotlight {
+  border:2px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:6px 6px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+  animation:pixelRise .45s steps(4,end) both;
+  transition:translate .18s steps(3,end), box-shadow .18s steps(3,end), background .25s, border-color .25s;
+}
+.poster.spotlight { border-color:var(--primary); }
+.posters .poster { animation:pixelRise .45s steps(4,end) both; animation-timeline:auto; }
+.poster:hover {
+  translate:0 -2px;
+  background:color-mix(in srgb, var(--card) 88%, var(--surface));
+  border-color:var(--primary);
+  box-shadow:8px 8px 0 color-mix(in srgb, var(--primary) 24%, transparent);
+}
+.strip-row {
+  border:2px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.stat {
+  animation:pixelRise .4s steps(3,end) both;
+  transition:translate .18s steps(3,end), background .25s;
+}
+.stat:hover {
+  translate:0 -2px;
+  background:color-mix(in srgb, var(--card) 88%, var(--surface));
+}
+.side { border-radius:0; }
+.side:hover { background:color-mix(in srgb, var(--surface) 70%, var(--card)); transform:none; }
+.warn, .verdict, .box, .diff-alert {
+  border-radius:0;
+  box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.warn { border:2px solid var(--loss); border-left-width:6px; }
+.verdict { border:2px solid var(--line-strong); }
+.verdict.go {
+  border-color:var(--win);
+  animation:pixelRise .4s steps(4,end) both, pixelGlow 1.2s steps(2,end) 3;
+}
+.tbl-wrap {
+  border:2px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.tbl th {
+  background:var(--surface);
+  color:var(--text);
+  border-bottom:2px solid var(--primary) !important;
+}
+.tbl tbody tr { animation:pixelRise .35s steps(3,end) both; }
+.card-drawer, .drawer-body, .odds-row, .kelly-line, .diff-box { border-radius:0; }
+button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-baseweb="select"] > div,
+[data-baseweb="input"], [data-baseweb="base-input"], [data-testid="stNumberInput"] button,
+[data-baseweb="popover"] > div, [data-testid="stPopover"] button, [data-testid="stTabs"] [data-baseweb="tab-list"],
+.stAlert, [data-testid="stMetric"], [data-testid="stExpander"] { border-radius:0 !important; }
+.stButton button, [data-baseweb="tab"] {
+  border:2px solid var(--line-strong) !important;
+  box-shadow:3px 3px 0 color-mix(in srgb, var(--primary) 20%, transparent);
+  transition:translate .12s steps(2,end), box-shadow .12s steps(2,end), background .2s, transform .12s steps(2,end);
+}
+.stButton button:hover, [data-baseweb="tab"]:hover {
+  translate:0 -2px;
+  transform:none;
+  box-shadow:5px 5px 0 color-mix(in srgb, var(--primary) 26%, transparent);
+}
+.stButton button:active, [data-baseweb="tab"]:active {
+  translate:2px 2px;
+  box-shadow:1px 1px 0 color-mix(in srgb, var(--primary) 20%, transparent);
+}
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  border:2px solid var(--line-strong);
+  box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 18%, transparent);
+}
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"],
+[data-testid="stNumberInput"] button, [data-baseweb="popover"] > div, [data-testid="stPopover"] button {
+  border:2px solid var(--line-strong) !important;
+  box-shadow:3px 3px 0 color-mix(in srgb, var(--primary) 16%, transparent);
+}
+[data-baseweb="select"] > div:focus-within, [data-baseweb="input"]:focus-within,
+[data-baseweb="base-input"]:focus-within, .stButton button:focus-visible, [data-baseweb="tab"]:focus-visible {
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+.pbar-home, .pbar-away { transition:width .45s steps(6,end); }
+.fill { animation:fillin 1s steps(8,end) both; }
+.bball { animation:bounce .55s steps(3,end) infinite alternate; }
+[data-testid="stVegaLiteChart"] { animation:reveal .8s steps(6,end) both; }
+[data-testid="stTabs"] [data-baseweb="tab-panel"] { animation:pixelRise .35s steps(3,end) both; }
+.choice { animation:pixelPop .3s steps(3,end) both; }
+@keyframes pixelRise {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes pixelBlink {
+  0%, 49% { opacity:1; }
+  50%, 100% { opacity:.25; }
+}
+@keyframes pixelGlow {
+  50% { box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 16%, transparent), 0 0 0 4px color-mix(in srgb, var(--win) 25%, transparent); }
+}
+@keyframes pixelPop {
+  from { transform:scale(.5); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
 </style>
 """
 
