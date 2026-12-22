@@ -886,36 +886,38 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
 .hoop-pixel .pxbackboard { position:absolute; left:4px; top:0; transform:scale(.6667); transform-origin:top left; }
 .hoop-pixel .pxhoop { position:absolute; left:0; top:24px; transform:scale(.6667); transform-origin:top left; }
 .team-logo {
-  width:48px !important;
-  height:48px !important;
-  max-width:48px !important;
-  max-height:48px !important;
-  flex:0 0 48px;
-  image-rendering:pixelated;
+  width:26px !important;
+  height:26px !important;
+  max-width:26px !important;
+  max-height:26px !important;
+  flex:0 0 26px;
+  image-rendering:auto;
   transition:transform .15s steps(2,end);
 }
 .side:hover .team-logo { transform:translateY(-2px); }
 
-.strip-row { gap:6px; overflow:visible; border:0; background:transparent; box-shadow:none; }
-.stat {
-  border:2px solid var(--line-strong);
-  border-right:2px solid var(--line-strong);
-  background:var(--card);
+
+.num, .mono, .stat-value, .score-led, .pick, .ticker-chip .score, .ticker-chip .meta, .pbar, .diff-value, .hero h1 em, .stButton button, [data-baseweb="tab"] {
+  font-family:var(--font-mono) !important;
+  font-variant-numeric:tabular-nums;
+}
+.rail-shell { border-radius:0; }
+.ticker-chip {
+  border-radius:0;
   clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
   cursor:pointer;
+  transition:transform .18s steps(2,end), border-color .18s;
 }
-.stat:last-child { border-right:2px solid var(--line-strong); }
-.stat:hover { translate:0 -2px; background:color-mix(in srgb, var(--card) 88%, var(--surface)); }
-.stat-active, .stat:focus-visible { box-shadow:inset 0 0 0 2px var(--primary); }
-.stat-toast {
-  position:fixed; right:16px; bottom:16px; z-index:10000; max-width:min(360px,90vw);
+.ticker-chip-active { box-shadow:inset 0 0 0 2px var(--primary); }
+.pixel-toast {
+  position:fixed; right:16px; bottom:16px; z-index:10000; max-width:min(420px,90vw);
   padding:10px 12px; border:2px solid var(--primary); background:var(--card); color:var(--text);
   box-shadow:4px 4px 0 color-mix(in srgb, var(--primary) 24%, transparent);
-  font-family:'Silkscreen', var(--font-mono); font-size:.75rem; line-height:1.4;
+  font-family:var(--font-mono) !important; font-size:.75rem; line-height:1.4;
   opacity:0; transform:translateY(8px); pointer-events:none;
   transition:opacity .15s steps(2,end), transform .15s steps(2,end);
 }
-.stat-toast-show { opacity:1; transform:translateY(0); }
+.pixel-toast-show { opacity:1; transform:translateY(0); }
 </style>
 """
 
@@ -1481,7 +1483,7 @@ def yesterday_ticker_html(df: pd.DataFrame, games_meta: dict) -> tuple[str, str,
         prob_text = f" ({prob:.0f}%)" if pd.notna(prob) else ""
 
         cars.append(
-            f"<div class='ticker-chip {box_class}' title='{html.escape(match)}'>"
+            f"<div class='ticker-chip {box_class}' role='button' tabindex='0' title='{html.escape(match)}'>"
             f"<span class='score'>{html.escape(score)}</span>"
             f"<span class='meta'>Prévu : {html.escape(pred)}{prob_text}</span>"
             f"</div>"
@@ -1837,10 +1839,10 @@ def stat_strip(items: list[tuple[str, str]], donut: tuple[float, str, str] | Non
     parts = []
     if donut is not None:
         pct, label, sub = donut
-        parts.append(f"<div class='stat' role='button' tabindex='0' style='flex:1.25 1 190px'>{donut_html(pct, label, sub)}</div>")
+        parts.append(f"<div class='stat' style='flex:1.25 1 190px'>{donut_html(pct, label, sub)}</div>")
     for label, value in items:
         parts.append(
-            f"<div class='stat' role='button' tabindex='0'><div class='stat-label'>{html.escape(label)}</div>"
+            f"<div class='stat'><div class='stat-label'>{html.escape(label)}</div>"
             f"<div class='stat-value num'>{html.escape(value)}</div></div>"
         )
     st.markdown(f"<div class='strip-row'>{''.join(parts)}</div>", unsafe_allow_html=True)
@@ -2092,14 +2094,11 @@ FX = r"""
 (()=>{const colors=['#e8702a','#7b5ba8','#6d9a6b','#c4a96e'];
  const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  const burst=(x,y,count)=>{if(reduced())return;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='sparkpx';p.style.background=colors[i%colors.length];p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);const a=Math.random()*6.28,d=40+Math.random()*90;p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px)`,opacity:0}],{duration:650+i%4*90,easing:'steps(5,end)'}).onfinish=()=>p.remove();}};
- const pixelateLogo=async img=>{if(img.dataset.pixelState)return;img.dataset.pixelState='pending';try{const source=new Image();await new Promise((resolve,reject)=>{source.onload=resolve;source.onerror=reject;source.src=img.src;});const size=24,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;canvas.className=img.className;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',img.alt);const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';const ratio=(source.naturalWidth&&source.naturalHeight)?source.naturalWidth/source.naturalHeight:1;let w=size,h=size;if(ratio>1){h=Math.max(1,Math.round(size/ratio));}else if(ratio<1){w=Math.max(1,Math.round(size*ratio));}ctx.drawImage(source,Math.round((size-w)/2),Math.round((size-h)/2),w,h);canvas.style.imageRendering='pixelated';canvas.dataset.pixelState='done';img.replaceWith(canvas);}catch(err){img.dataset.pixelState='failed';}};
- const scanLogos=()=>{document.querySelectorAll('img.team-logo:not([data-pixel-state])').forEach(img=>{pixelateLogo(img);});};
- scanLogos();if('MutationObserver' in window){new MutationObserver(scanLogos).observe(document.body,{childList:true,subtree:true});}
- const showStat=stat=>{document.querySelectorAll('.stat.stat-active').forEach(s=>s.classList.remove('stat-active'));stat.classList.add('stat-active');const label=stat.querySelector('.stat-label')?.textContent||'Stat';const value=stat.querySelector('.stat-value')?.textContent||'';let toast=document.getElementById('stat-toast');if(!toast){toast=document.createElement('div');toast.id='stat-toast';toast.className='stat-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}toast.textContent=`${label} : ${value}`;toast.classList.add('stat-toast-show');clearTimeout(toast._pixelTimer);toast._pixelTimer=setTimeout(()=>toast.classList.remove('stat-toast-show'),2200);};
+ const showTickerChip=chip=>{document.querySelectorAll('.ticker-chip.ticker-chip-active').forEach(c=>c.classList.remove('ticker-chip-active'));chip.classList.add('ticker-chip-active');const score=chip.querySelector('.score')?.textContent||'';const meta=chip.querySelector('.meta')?.textContent||'';let toast=document.getElementById('pixel-toast');if(!toast){toast=document.createElement('div');toast.id='pixel-toast';toast.className='pixel-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}toast.textContent=`${score} · ${meta}`;toast.classList.add('pixel-toast-show');clearTimeout(toast._pixelTimer);toast._pixelTimer=setTimeout(()=>toast.classList.remove('pixel-toast-show'),2200);};
  document.addEventListener('click',e=>{const t=e.target.closest('.side');if(!t)return;const c=t.closest('.poster');c.querySelectorAll('.side').forEach(a=>a.classList.remove('mine'));t.classList.add('mine');const fav=t.classList.contains('fav');burst(e.clientX,e.clientY,26);let n=c.querySelector('.choice');if(!n){n=document.createElement('div');n.className='choice';c.querySelector('.duel').after(n);}n.textContent=fav?'Ton choix : comme le modèle':'Ton choix : contre le modèle';});
  document.addEventListener('click',e=>{const t=e.target.closest('.stButton button,[data-baseweb="tab"]');if(!t)return;const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10);});
- document.addEventListener('click',e=>{const stat=e.target.closest('.stat');if(!stat)return;showStat(stat);const r=stat.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);});
- document.addEventListener('keydown',e=>{const stat=e.target.closest?.('.stat');if(!stat||e.target!==stat||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();showStat(stat);});
+ document.addEventListener('click',e=>{const chip=e.target.closest('.ticker-chip');if(!chip)return;showTickerChip(chip);const r=chip.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);});
+ document.addEventListener('keydown',e=>{const chip=e.target.closest?.('.ticker-chip');if(!chip||e.target!==chip||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();showTickerChip(chip);});
 })();
 """
 components.html(f"<script>const d=window.parent.document;if(!d.getElementById('fx')){{const s=d.createElement('script');s.id='fx';s.textContent={json.dumps(FX)};d.body.appendChild(s);}}</script>", height=0)
