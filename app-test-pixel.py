@@ -18,7 +18,7 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Pronos NBA",
     layout="wide",
-    page_icon="🌙",
+    page_icon="🏀",
     initial_sidebar_state="expanded",
 )
 
@@ -34,9 +34,10 @@ MAX_TRUSTED_EV_PCT = 15.0
 MIN_BETS_FOR_CONCLUSION = 30
 MIN_MATCHS_TEAM = 3
 DIFF_SCALE_MAX = 10.0
-HOOP = "<svg class='hoop-line' viewBox='0 0 80 96' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M18 8 C34 2 58 4 68 14 C76 26 72 48 60 56 C44 64 22 58 14 44 C8 32 10 18 18 8 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M26 24 C36 18 50 20 56 28' stroke='#D98A9A' stroke-width='1.5' stroke-linecap='round'/><path d='M10 58 C26 50 54 50 70 58' stroke='#D98A9A' stroke-width='3' stroke-linecap='round'/><path d='M20 58 C24 70 24 82 28 92 M40 58 C40 72 40 84 40 94 M60 58 C56 72 56 84 52 92 M28 74 C40 68 52 68 64 74' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
-BALL = "<svg class='ball-line' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 16 16 4 32 4 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M4 32 C18 26 46 26 60 32 M32 4 C26 18 26 46 32 60 M12 14 C30 26 34 42 12 50 M52 14 C34 26 30 42 52 50' stroke='#D98A9A' stroke-width='1.2' stroke-linecap='round'/></svg>"
-HERO_SCENE = "<svg class='hero-scene' viewBox='0 0 160 160' fill='none' xmlns='http://www.w3.org/2000/svg'><g class='line-draw' opacity='0.25'><path d='M80 20 C120 20 144 52 136 88 C128 124 92 144 56 128 C20 112 12 72 34 44 C52 20 88 12 116 26' stroke='var(--text)' stroke-width='1.2'/><path d='M80 34 C108 34 126 56 120 82 C114 108 88 122 62 110 C36 98 30 68 48 48 C62 32 88 28 108 38' stroke='var(--text)' stroke-width='1'/></g><g class='line-draw' transform='rotate(-8 80 80)'><path d='M80 46 C100 46 114 60 114 80 C114 100 100 114 80 114 C60 114 46 100 46 80 C46 60 60 46 80 46 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M46 80 C62 72 98 72 114 80 M80 46 C72 62 72 98 80 114 M58 56 C76 70 84 90 58 104 M102 56 C84 70 76 90 102 104' stroke='#D98A9A' stroke-width='1.2' stroke-linecap='round'/></g><g class='float-slow'><path d='M126 112 C132 102 144 102 150 112 C144 122 132 122 126 112 Z M126 112 C132 106 144 106 150 112 M138 102 C134 110 134 116 138 122' stroke='#D98A9A' stroke-width='1.2' stroke-linecap='round'/></g><g class='float-slower'><path d='M132 22 C134 28 136 30 142 32 C136 34 134 36 132 42 C130 36 128 34 122 32 C128 30 130 28 132 22 Z' stroke='#C4A96E' stroke-width='1.2'/></g></svg>"
+HOOP = "<svg class='hoop-line' viewBox='0 0 80 96' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M18 8 C34 2 58 4 68 14 C76 26 72 48 60 56 C44 64 22 58 14 44 C8 32 10 18 18 8 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M26 24 C36 18 50 20 56 28' stroke='var(--primary)' stroke-width='1.5' stroke-linecap='round'/><path d='M10 58 C26 50 54 50 70 58' stroke='var(--primary)' stroke-width='3' stroke-linecap='round'/><path d='M20 58 C24 70 24 82 28 92 M40 58 C40 72 40 84 40 94 M60 58 C56 72 56 84 52 92 M28 74 C40 68 52 68 64 74' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
+BALL = "<svg class='ball-line' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 16 16 4 32 4 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M4 32 C18 26 46 26 60 32 M32 4 C26 18 26 46 32 60 M12 14 C30 26 34 42 12 50 M52 14 C34 26 30 42 52 50' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
+BRAND_BALL = "<svg class='brand-ball' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='12' stroke='var(--text)' stroke-width='1.5'/><path d='M4 16 C10 13 22 13 28 16 M16 4 C13 10 13 22 16 28 M8 8 C14 13 18 19 8 24 M24 8 C18 13 14 19 24 24' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
+HERO_SCENE = "<svg class='hero-scene' viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'><g class='line-draw'><circle cx='60' cy='60' r='38' stroke='var(--text)' stroke-width='1.5'/><path d='M22 60 C38 52 82 52 98 60 M60 22 C52 38 52 82 60 98 M36 36 C52 50 68 70 36 84 M84 36 C68 50 52 70 84 84' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></g></svg>"
 
 TIMEZONES = {
     "Montréal (HE)": "America/Montreal",
@@ -135,7 +136,7 @@ GAMES_CSV = ROOT_DIR / "api-data" / "raw" / "nba_todays_games.csv"
 # ==============================================================================
 BASE_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
@@ -143,9 +144,9 @@ BASE_CSS = """
   --card: #211C24;
   --card-2: #1B171F;
   --surface: #2C2530;
-  --primary: #6E5A78;
-  --home-bar: #6E5A78;
-  --home-text: #D8C7D9;
+  --primary: #5A5A66;
+  --home-bar: #5A5A66;
+  --home-text: #D8D8E0;
   --away-bar: #A86F78;
   --away-text: #F0C4CC;
   --win: #8FBC9A;
@@ -160,7 +161,7 @@ BASE_CSS = """
 }
 
 @media (prefers-color-scheme: light) {
-  :root {--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#3A2E39;--home-bar:#3A2E39;--home-text:#2F2A33;--away-bar:#B86F7A;--away-text:#8A4A56;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33;}
+  :root {--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33;}
 }
 
 header[data-testid="stHeader"] {
@@ -604,7 +605,7 @@ details.card-drawer[open] .drawer-body { animation: drawerOpen 0.24s ease-out bo
 }
 .stApp { background:var(--bg) !important; }
 .hero h1, .sec, .stApp h2, .stApp h3 {
-  font-family:'Cormorant Garamond', Georgia, serif !important;
+  font-family:'IBM Plex Serif', Georgia, serif !important;
   font-weight:600;
   letter-spacing:0;
   text-transform:none;
@@ -818,7 +819,7 @@ body { background:var(--bg) !important; }
 .constellation-star, .constellation-line { animation:starFade .45s ease both; }
 @keyframes starFade { from { opacity:0; } to { opacity:1; } }
 .hero h1, .sec, .stApp h2, .stApp h3 {
-  font-family:'Cormorant Garamond', Georgia, serif !important;
+  font-family:'IBM Plex Serif', Georgia, serif !important;
   font-weight:600;
   letter-spacing:0;
   text-transform:none;
@@ -1010,6 +1011,189 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   from { transform:translateY(-4px); }
   to { transform:translateY(2px); }
 }
+
+.num, .mono, .stat-value, .score-led, .pick, .side em, .ticker-chip .score, .ticker-chip .meta, .pbar, .diff-value, .hero h1 em {
+  font-family:var(--font-mono) !important;
+  font-variant-numeric:tabular-nums;
+}
+body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background:var(--bg) !important; }
+#celestial-bg { display:none !important; }
+.hero h1, .sec, .stApp h2, .stApp h3 {
+  font-family:'IBM Plex Serif', Georgia, serif !important;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
+}
+.hero h1 {
+  font-size:clamp(2rem, 4vw, 3rem) !important;
+  line-height:1.25 !important;
+  animation:fadeUp .7s ease both;
+}
+.hero h1 em { color:var(--pending); }
+.brand {
+  border:1px solid var(--line-strong);
+  border-radius:16px;
+  background:var(--card);
+}
+.brand-identity { display:inline-flex; align-items:center; gap:.5rem; }
+.brand-ball { width:22px; height:22px; flex-shrink:0; }
+.brand span {
+  font-family:var(--font-ui) !important;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+}
+.poster, .poster.spotlight {
+  border:1px solid var(--line-strong);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:none;
+  animation:fadeUp .6s ease both;
+  transition:translate .2s ease, background .2s, border-color .2s;
+}
+.posters .poster { animation:fadeUp .6s ease both; animation-timeline:auto; }
+.poster.spotlight { border-color:var(--primary); }
+.poster:hover {
+  translate:0 -2px;
+  background:color-mix(in srgb, var(--card) 94%, var(--surface));
+  border-color:var(--primary);
+}
+.strip-row {
+  border:1px solid var(--line-strong);
+  border-radius:16px;
+  background:var(--card);
+  box-shadow:none;
+}
+.stat {
+  animation:fadeUp .45s ease both;
+  transition:background .2s;
+}
+.stat:hover { background:var(--surface); }
+.side { border-radius:12px; }
+.side:hover { background:var(--surface); transform:none; }
+.warn, .verdict, .box, .diff-alert {
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  box-shadow:none;
+}
+.warn { border-left:3px solid var(--loss); }
+.verdict.go { border-color:var(--win); animation:fadeUp .45s ease both; }
+.tbl-wrap {
+  border:1px solid var(--line-strong);
+  border-radius:16px;
+}
+.tbl th {
+  background:var(--surface);
+  color:var(--text);
+  font-family:var(--font-ui) !important;
+  border-bottom:1px solid var(--line-strong) !important;
+}
+.tbl tbody tr { animation:fadeUp .4s ease both; }
+.card-drawer, .drawer-body, .odds-row, .kelly-line, .diff-box { border-radius:12px; }
+button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-baseweb="select"] > div,
+[data-baseweb="input"], [data-baseweb="base-input"], [data-testid="stNumberInput"] button,
+[data-baseweb="popover"] > div, [data-testid="stPopover"] button, [data-testid="stTabs"] [data-baseweb="tab-list"],
+.stAlert, [data-testid="stMetric"], [data-testid="stExpander"] { border-radius:10px !important; }
+.stButton button, [data-baseweb="tab"] {
+  border:1px solid var(--line-strong) !important;
+  background:var(--card);
+  box-shadow:none;
+  font-family:var(--font-ui) !important;
+  font-weight:600;
+  transition:translate .2s ease, background .2s, border-color .2s;
+}
+.stButton button:hover, [data-baseweb="tab"]:hover {
+  translate:0 -1px;
+  transform:none;
+  background:var(--surface);
+  border-color:var(--primary);
+}
+.stButton button:active, [data-baseweb="tab"]:active { translate:0 1px; }
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  box-shadow:none;
+}
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"],
+[data-testid="stNumberInput"] button, [data-baseweb="popover"] > div, [data-testid="stPopover"] button {
+  border:1px solid var(--line-strong) !important;
+  box-shadow:none;
+}
+[data-baseweb="select"] > div:focus-within, [data-baseweb="input"]:focus-within,
+[data-baseweb="base-input"]:focus-within, .stButton button:focus-visible, [data-baseweb="tab"]:focus-visible {
+  outline:2px solid var(--primary);
+  outline-offset:2px;
+}
+.pbar-home, .pbar-away { transition:width .5s ease; }
+.fill { animation:fillin 1s ease both; }
+[data-testid="stVegaLiteChart"] { animation:fadeUp .7s ease both; }
+[data-testid="stTabs"] [data-baseweb="tab-panel"] { animation:fadeUp .45s ease both; }
+.team-logo { transition:transform .2s ease; }
+.side:hover .team-logo { transform:translateY(-2px); }
+.rail-shell {
+  border:1px solid var(--line-strong);
+  border-radius:18px;
+  animation:none;
+  background:var(--card);
+}
+.ticker-chip {
+  min-width:190px;
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  cursor:pointer;
+  transition:transform .2s ease, border-color .2s, background .2s;
+}
+.ticker-chip:hover { transform:translateY(-2px); background:var(--surface); }
+.ticker-chip.win { background:color-mix(in srgb, var(--win) 10%, var(--card)); border-color:var(--win); }
+.ticker-chip.loss { background:color-mix(in srgb, var(--loss) 10%, var(--card)); border-color:var(--loss); }
+.ticker-chip.pending { background:color-mix(in srgb, var(--pending) 12%, var(--card)); border-color:var(--pending); }
+.ticker-chip-active { box-shadow:inset 0 0 0 1px var(--primary); }
+.ticker-status {
+  display:inline-block; align-self:flex-start; margin-bottom:.3rem; padding:.12rem .45rem;
+  border-radius:6px; font-family:var(--font-ui) !important; font-size:.65rem;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+}
+.ticker-chip.win .ticker-status { background:var(--win); color:var(--bg); }
+.ticker-chip.loss .ticker-status { background:var(--loss); color:var(--bg); }
+.ticker-chip.pending .ticker-status { background:var(--pending); color:var(--bg); }
+.badge { font-weight:700; border-radius:6px; }
+.badge-win { background:color-mix(in srgb, var(--win) 12%, var(--card)); }
+.badge-loss { background:color-mix(in srgb, var(--loss) 12%, var(--card)); }
+.badge-pending { background:color-mix(in srgb, var(--pending) 14%, var(--card)); }
+.line-toast {
+  position:fixed; right:16px; bottom:16px; z-index:10000; max-width:min(420px,90vw);
+  padding:10px 14px; border:1px solid var(--line-strong); border-radius:16px;
+  background:var(--card); color:var(--text);
+  box-shadow:0 12px 30px color-mix(in srgb, var(--primary) 8%, transparent);
+  font-family:var(--font-mono) !important; font-size:.75rem; line-height:1.4;
+  opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.line-toast-show { opacity:1; transform:translateY(0); }
+.hoop-line { width:44px; height:54px; flex-shrink:0; }
+.bball {
+  width:34px; height:34px;
+  animation:none;
+  transition:transform .2s ease;
+}
+.poster:hover .bball { transform:translateY(-2px); }
+.bball .ball-line { display:block; width:34px; height:34px; transform:none; }
+.hero-scene { width:96px; height:96px; margin-left:1rem; vertical-align:middle; overflow:visible; }
+.hero-scene .line-draw path {
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  animation:lineDraw 2s ease forwards;
+}
+[data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stVegaLiteChart"], [data-testid="stPlotlyChart"] {
+  border:1px solid var(--line-strong); border-radius:16px; overflow:hidden; background:var(--card);
+}
+.stAlert, [data-testid="stAlert"] { border:1px solid var(--line-strong); border-radius:14px; background:var(--card); }
+[data-testid="stMetric"] { border:1px solid var(--line-strong); border-radius:16px; background:var(--card); padding:1rem; }
+[data-testid="stExpander"] { border:1px solid var(--line-strong); border-radius:14px; background:var(--card); }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes lineDraw { to { stroke-dashoffset:0; } }
 </style>
 """
 
@@ -2016,7 +2200,7 @@ B2B_MAP = b2b_set(df_ana)
 a_venir = df_ana[df_ana.apply(lambda r: is_not_started(r, games_meta), axis=1)].drop_duplicates(["Date", "Match"])
 n_next = int((a_venir["Date"] == a_venir["Date"].min()).sum()) if len(a_venir) else 0
 st.markdown(
-    "<nav class='brand'><span>PRONOS<b>/</b>NBA</span><span>Stats + Kelly + Forme</span></nav>"
+    f"<nav class='brand'><span class='brand-identity'>{BRAND_BALL}<span>PRONOS<b>/</b>NBA</span></span><span>Stats + Kelly + Forme</span></nav>"
     f"<header class='hero'><h1>Nombre de matchs dans la soirée <em>({n_next})</em>{HERO_SCENE}</h1>"
     "<div class='warn'><strong>On perd souvent. Les sites de paris, c'est du kaka.</strong> "
     "Leurs cotes sont faites pour que le joueur perde sur la durée. Ici c'est un projet de stats, pas des conseils. "
@@ -2025,8 +2209,8 @@ st.markdown(
 )
 col_f, col_tz, col_th, _ = st.columns([1, 1.4, 1, 2], vertical_alignment="bottom")
 theme = col_th.selectbox("Thème", ["Auto", "Clair", "Sombre"], key="theme")
-LIGHT = "--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#3A2E39;--home-bar:#3A2E39;--home-text:#2F2A33;--away-bar:#B86F7A;--away-text:#8A4A56;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33"
-DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#6E5A78;--home-bar:#6E5A78;--home-text:#D8C7D9;--away-bar:#A86F78;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
+LIGHT = "--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33"
+DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#5A5A66;--home-bar:#5A5A66;--home-text:#D8D8E0;--away-bar:#A86F78;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
 if theme != "Auto":
     st.markdown(f"<style>:root{{{LIGHT if theme == 'Clair' else DARK}}}</style>", unsafe_allow_html=True)
 with col_tz:
@@ -2187,21 +2371,10 @@ tab_today, tab_bets, tab_perf = st.tabs(["Matchs", "Rendement", "Pronos"])
 VERDICT = verdicts()
 
 FX = r"""
-(()=>{const colors=['#6E5A78','#D98A9A','#8FBC9A','#D0B27A'];
- const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
- const burst=(x,y,count)=>{if(reduced())return;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='spark-line';p.style.borderColor=colors[i%colors.length];p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);const a=Math.random()*6.28,d=36+Math.random()*70;p.animate([{transform:'translate(0,0)',opacity:.8},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+50}px)`,opacity:0}],{duration:700+i%4*100,easing:'ease-out'}).onfinish=()=>p.remove();}};
- const showTickerChip=chip=>{document.querySelectorAll('.ticker-chip.ticker-chip-active').forEach(c=>c.classList.remove('ticker-chip-active'));chip.classList.add('ticker-chip-active');const score=chip.querySelector('.score')?.textContent||'';const meta=chip.querySelector('.meta')?.textContent||'';let toast=document.getElementById('line-toast');if(!toast){toast=document.createElement('div');toast.id='line-toast';toast.className='line-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}toast.textContent=`${score} · ${meta}`;toast.classList.add('line-toast-show');clearTimeout(toast._lineTimer);toast._lineTimer=setTimeout(()=>toast.classList.remove('line-toast-show'),2400);};
- const svgNS='http://www.w3.org/2000/svg';
- let constellationPoints=[];let lastConstellationPoint=null;
- const makeSvg=(tag,attrs)=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;};
- const addConstellationStar=(x,y)=>{const layer=document.getElementById('celestial-bg');if(!layer)return;const svg=layer.querySelector('svg');if(!svg)return;if(constellationPoints.length>=12){svg.replaceChildren();constellationPoints=[];lastConstellationPoint=null;}const star=makeSvg('path',{d:'M0 -6 C1 -2 2 -1 6 0 C2 1 1 2 0 6 C-1 2 -2 1 -6 0 C-2 -1 -1 -2 0 -6 Z',transform:`translate(${x} ${y})`,fill:'none',stroke:colors[constellationPoints.length%colors.length],'stroke-width':'1.2','stroke-linejoin':'round',class:'constellation-star'});if(lastConstellationPoint){const line=makeSvg('line',{x1:lastConstellationPoint.x,y1:lastConstellationPoint.y,x2:x,y2:y,stroke:'var(--muted)','stroke-width':'1',class:'constellation-line'});svg.appendChild(line);}svg.appendChild(star);constellationPoints.push({x,y});lastConstellationPoint={x,y};};
- const ensureCelestial=()=>{if(document.getElementById('celestial-bg'))return;constellationPoints=[];lastConstellationPoint=null;const layer=document.createElement('div');layer.id='celestial-bg';const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('width','100%');svg.setAttribute('height','100%');layer.appendChild(svg);const host=document.querySelector('.block-container')||document.body;host.appendChild(layer);};
- ensureCelestial();if('MutationObserver' in window){new MutationObserver(()=>{if(!document.getElementById('celestial-bg'))ensureCelestial();}).observe(document.body,{childList:true,subtree:true});}
- document.addEventListener('click',e=>{const t=e.target.closest('.side');if(!t)return;const c=t.closest('.poster');c.querySelectorAll('.side').forEach(a=>a.classList.remove('mine'));t.classList.add('mine');const fav=t.classList.contains('fav');burst(e.clientX,e.clientY,16);let n=c.querySelector('.choice');if(!n){n=document.createElement('div');n.className='choice';c.querySelector('.duel').after(n);}n.textContent=fav?'Ton choix : comme le modèle':'Ton choix : contre le modèle';});
- document.addEventListener('click',e=>{const t=e.target.closest('.stButton button,[data-baseweb="tab"]');if(!t)return;const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);});
- document.addEventListener('click',e=>{const chip=e.target.closest('.ticker-chip');if(!chip)return;showTickerChip(chip);const r=chip.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,6);});
+(()=>{const showTickerChip=chip=>{document.querySelectorAll('.ticker-chip.ticker-chip-active').forEach(c=>c.classList.remove('ticker-chip-active'));chip.classList.add('ticker-chip-active');const score=chip.querySelector('.score')?.textContent||'';const meta=chip.querySelector('.meta')?.textContent||'';let toast=document.getElementById('line-toast');if(!toast){toast=document.createElement('div');toast.id='line-toast';toast.className='line-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}toast.textContent=`${score} · ${meta}`;toast.classList.add('line-toast-show');clearTimeout(toast._lineTimer);toast._lineTimer=setTimeout(()=>toast.classList.remove('line-toast-show'),2400);};
+ document.addEventListener('click',e=>{const t=e.target.closest('.side');if(!t)return;const c=t.closest('.poster');c.querySelectorAll('.side').forEach(a=>a.classList.remove('mine'));t.classList.add('mine');const fav=t.classList.contains('fav');let n=c.querySelector('.choice');if(!n){n=document.createElement('div');n.className='choice';c.querySelector('.duel').after(n);}n.textContent=fav?'Ton choix : comme le modèle':'Ton choix : contre le modèle';});
+ document.addEventListener('click',e=>{const chip=e.target.closest('.ticker-chip');if(!chip)return;showTickerChip(chip);});
  document.addEventListener('keydown',e=>{const chip=e.target.closest?.('.ticker-chip');if(!chip||e.target!==chip||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();showTickerChip(chip);});
- document.addEventListener('click',e=>{if(e.target.closest('button, a, input, select, textarea, [role="button"], .hero, .brand, .poster, .ticker-chip, .side, [data-baseweb="tab"], [data-testid="stDataFrame"], [data-testid="stVegaLiteChart"]'))return;addConstellationStar(e.clientX,e.clientY);});
 })();
 """
 components.html(f"<script>const d=window.parent.document;if(!d.getElementById('fx')){{const s=d.createElement('script');s.id='fx';s.textContent={json.dumps(FX)};d.body.appendChild(s);}}</script>", height=0)
