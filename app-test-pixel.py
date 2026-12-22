@@ -1370,6 +1370,77 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   .result-score { text-align:center; }
   .results-hero-footer { align-items:flex-start; flex-direction:column; }
 }
+
+/* Version compacte des résultats et cartes Matchs unifiées */
+.results-hero-compact { grid-template-columns:minmax(0,1fr) auto; gap:1.25rem; padding:1.35rem 1.5rem; box-shadow:none; }
+.results-hero-compact::before { display:none; }
+.results-hero-compact h2 { font-size:1.35rem !important; }
+.results-hero-compact .result-metrics { min-width:330px; margin:0; }
+.results-hero-compact .result-metric { padding:.6rem .75rem; }
+.results-hero-compact .result-metric strong { font-size:1.4rem; }
+.results-section-head-compact { margin:1.25rem 0 .65rem; }
+.results-section-head-compact h3 { font-size:1.15rem !important; }
+.result-list { display:grid; gap:.5rem; }
+.result-row {
+  display:grid; grid-template-columns:105px minmax(0,1.5fr) minmax(0,1fr) auto; gap:.75rem;
+  align-items:center; padding:.65rem .8rem; border:1px solid var(--line);
+  border-left:3px solid var(--muted); border-radius:12px; background:var(--card);
+  animation:fadeUp .4s ease both; transition:background .2s,border-color .2s;
+}
+.result-row:hover { background:var(--card-2); border-color:var(--line-strong); }
+.result-row.win { border-left-color:var(--win); }
+.result-row.loss { border-left-color:var(--loss); }
+.result-row.pending { border-left-color:var(--pending); }
+.result-row .result-status { font-size:.58rem; padding:.14rem .4rem; }
+.result-row.win .result-status { color:var(--win); background:color-mix(in srgb,var(--win) 13%,var(--card)); }
+.result-row.loss .result-status { color:var(--loss); background:color-mix(in srgb,var(--loss) 13%,var(--card)); }
+.result-row.pending .result-status { color:var(--pending); background:color-mix(in srgb,var(--pending) 14%,var(--card)); }
+.result-row-match { display:flex; align-items:center; gap:.35rem; min-width:0; }
+.result-row-match strong { font-size:.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-row-match .team-logo { width:21px !important; height:21px !important; max-width:21px !important; max-height:21px !important; flex-basis:21px; }
+.result-vs { color:var(--muted); font-size:.68rem; }
+.result-row-prediction { min-width:0; color:var(--muted); font-size:.74rem; }
+.result-row-prediction strong { color:var(--text); font-weight:600; }
+.result-row-prediction em { color:var(--pending); font-style:normal; font-weight:700; }
+.result-row-score { font-size:.82rem; white-space:nowrap; }
+
+.matchs-heading { margin:1.4rem 0 1rem; }
+.matchs-heading h2 { margin:.25rem 0; font-size:1.65rem !important; }
+.matchs-heading p { margin:0; color:var(--muted); font-size:.88rem; }
+.match-prob-label { margin:.75rem 0 .25rem; color:var(--muted); font-size:.72rem; font-weight:600; }
+.poster.match-card, .poster.match-card.spotlight {
+  border:1px solid var(--line-strong); border-radius:20px; padding:1.2rem;
+  background:var(--card); box-shadow:none; animation:fadeUp .55s ease both;
+}
+.poster.match-card.spotlight { border-color:var(--primary); background:linear-gradient(135deg,var(--card),var(--card-2)); }
+.poster.match-card:hover {
+  translate:0 -2px; border-color:var(--primary);
+  box-shadow:0 12px 28px color-mix(in srgb,var(--primary) 8%,transparent);
+}
+.poster.match-card .p-top { font-size:.75rem; }
+.poster.match-card .duel { grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr); margin:.85rem 0; }
+.poster.match-card .side { padding:.45rem; border-radius:12px; }
+.poster.match-card .side small { font-size:.7rem; }
+.poster.match-card .side b { font:600 1rem/1.3 var(--font-ui) !important; text-transform:none; }
+.poster.match-card .side em { font:700 1.15rem var(--font-mono) !important; color:var(--muted); }
+.poster.match-card .side.fav em { color:var(--pending); }
+.poster.match-card .team-logo { width:28px !important; height:28px !important; max-width:28px !important; max-height:28px !important; flex-basis:28px; }
+.poster.match-card .pbar { height:18px; margin:.55rem 0 .35rem; font-size:.65rem; }
+.poster.match-card .verdict { border-radius:12px; }
+.poster.match-card .card-drawer summary { font-size:.82rem !important; }
+.poster.match-card .drawer-body, .poster.match-card .odds-row, .poster.match-card .kelly-line { font-size:.85rem; }
+
+@media (max-width:800px) {
+  .results-hero-compact { grid-template-columns:1fr; }
+  .results-hero-compact .result-metrics { min-width:0; }
+  .result-row { grid-template-columns:95px minmax(0,1fr) auto; }
+  .result-row-prediction { grid-column:2/-1; }
+}
+@media (max-width:520px) {
+  .result-row { grid-template-columns:1fr auto; gap:.45rem; }
+  .result-row-match, .result-row-prediction { grid-column:1/-1; }
+  .result-row-score { grid-column:2; grid-row:1; }
+}
 </style>
 """
 
@@ -2047,6 +2118,39 @@ def result_card_html(row: pd.Series, games_meta: dict, delay_idx: int = 0) -> st
     )
 
 
+def result_row_html(row: pd.Series, games_meta: dict) -> str:
+    match = _text(row.get("Match"))
+    home, away = [x.strip() for x in match.split(" vs ", 1)] if " vs " in match else (match, "-")
+    meta = lookup_game_meta(row.get("Date", ""), match, games_meta) or {}
+    state = _text(row.get("_state")) or match_state(row, games_meta)
+    css, _, _ = prediction_outcome(row)
+    if state == "final_pending":
+        box_class = "pending"
+    elif css == "yesterday-win":
+        box_class = "win"
+    elif css == "yesterday-loss":
+        box_class = "loss"
+    else:
+        box_class = "pending"
+    status_icon = {"win": "✓", "loss": "✕", "pending": "•"}[box_class]
+    status_label = {"win": "BON", "loss": "RATÉ", "pending": "EN ATTENTE"}[box_class]
+    home_score = _text(meta.get("home_score")) or _text(row.get("Score domicile"))
+    away_score = _text(meta.get("away_score")) or _text(row.get("Score extérieur"))
+    score = f"{home_score or '–'} : {away_score or '–'}"
+    pred = _text(row.get("Équipe prédite")) or "-"
+    prob = _num(row.get("Prob (%)"))
+    prob_text = f"{prob:.0f}%" if pd.notna(prob) else "—"
+    real = _text(row.get("Vrai vainqueur")) or "En attente"
+    return (
+        f"<div class='result-row {box_class}' title='{html.escape(match)} · Vainqueur réel : {html.escape(real)}'>"
+        f"<span class='result-status'>{status_icon} {status_label}</span>"
+        f"<span class='result-row-match'>{team_logo_html(home)}<strong>{html.escape(home)}</strong>"
+        f"<span class='result-vs'>vs</span>{team_logo_html(away)}<strong>{html.escape(away)}</strong></span>"
+        f"<span class='result-row-prediction'>Prévu : <strong>{html.escape(pred)}</strong> <em class='num'>{prob_text}</em></span>"
+        f"<span class='result-row-score num'>{html.escape(score)}</span></div>"
+    )
+
+
 def recent_results_rows(df: pd.DataFrame, games_meta: dict, limit: int = 10) -> pd.DataFrame:
     if df.empty or "Date_dt" not in df.columns:
         return pd.DataFrame()
@@ -2616,12 +2720,12 @@ def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
     when = " · ".join(x for x in (_text(row.get("Date")), _text(row.get("_heure"))) if x)
     head = f"<strong>{html.escape(label)}</strong> " if label else ""
     return (
-        f"<article class='poster {extra_class}' style='animation-delay:{min(delay_idx * .07, .6):.2f}s'>"
+        f"<article class='poster match-card {extra_class}' style='animation-delay:{min(delay_idx * .07, .6):.2f}s'>"
         f"<div class='p-top'><span>{head}{html.escape(when)}</span><span>{game_badges_html(row, B2B_MAP)}</span></div>"
         f"<div class='duel'>{halves[0]}<i>vs</i>{halves[1]}</div>"
-        f"{tug_html(prob, side, teams)}"
+        f"<div class='match-prob-label'>Probabilités du modèle</div>{prob_bar_html(row)}"
         f"{verdict_html(_text(row.get('Date')), match)}"
-        f"<details class='card-drawer'{' open' if default_open else ''}><summary>Analyse du match</summary>"
+        f"<details class='card-drawer'{' open' if default_open else ''}><summary>Détails du match</summary>"
         f"<div class='drawer-body'>{diff_block_html(row)}{odds_block_html(row)}"
         f"<div class='kelly-line'>{kelly_advice_html(row)}</div>"
         f"<details class='card-drawer'><summary>Infirmerie</summary>"
@@ -2633,7 +2737,7 @@ def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
 # ==============================================================================
 # ONGLETS
 # ==============================================================================
-tab_results, tab_today, tab_bets, tab_perf = st.tabs(["Résultats", "Matchs", "Pronos & Kelly", "Rendement"])
+tab_results, tab_today, tab_bets, tab_perf = st.tabs(["Résultats", "Matchs", "Paris ou Kelly", "Rendement"])
 
 VERDICT = verdicts()
 
@@ -2653,41 +2757,41 @@ with tab_results:
     else:
         target, result_rows = latest_finished_games(df_f, games_meta)
         summary = result_summary(result_rows)
-        last5 = last_five_dots_html(df_f, games_meta)
         ordered_results = result_rows.sort_values("Match")
-        cards = [result_card_html(row, games_meta, i) for i, (_, row) in enumerate(ordered_results.iterrows())]
-        ring = (
-            donut_html(summary["accuracy"], "Réussite globale", f"{summary['wins']}/{summary['settled']} réglés")
-            if summary["settled"] else
-            donut_html(0, "En attente", f"{summary['pending']} match(s)")
-        )
+        compact_rows = [result_row_html(row, games_meta) for _, row in ordered_results.head(6).iterrows()]
+        mood_line = html.escape(result_mood)
+        if summary["settled"]:
+            mood_line += f" · {summary['accuracy']:.0f}% de réussite"
         st.markdown(
-            f"<section class='results-hero'>"
+            f"<section class='results-hero results-hero-compact'>"
             f"<div class='results-hero-copy'><span class='eyebrow'>DERNIÈRE SOIRÉE · {target.strftime('%d/%m/%Y')}</span>"
-            f"<h2>{html.escape(result_title)}</h2><p>{html.escape(result_mood)}</p>"
+            f"<h2>{html.escape(result_title)}</h2><p>{mood_line}</p></div>"
             f"<div class='result-metrics'>"
             f"<div class='result-metric win'><span>Bons</span><strong class='num'>{summary['wins']}</strong></div>"
             f"<div class='result-metric loss'><span>Ratés</span><strong class='num'>{summary['losses']}</strong></div>"
             f"<div class='result-metric pending'><span>En attente</span><strong class='num'>{summary['pending']}</strong></div>"
-            f"</div>"
-            f"<div class='results-hero-footer'>{last5}<span class='results-legend'>"
-            f"<span class='badge badge-win'>Bon</span><span class='badge badge-loss'>Raté</span>"
-            f"<span class='badge badge-pending'>En attente</span></span></div></div>"
-            f"<div class='results-ring'>{ring}</div></section>",
+            f"</div></section>"
+            f"<div class='results-section-head results-section-head-compact'><div><span class='eyebrow'>DERNIERS PRONO</span>"
+            f"<h3>La soirée en un coup d'œil</h3></div><span class='results-count num'>{len(result_rows)} match(s)</span></div>"
+            f"<div class='result-list'>{''.join(compact_rows)}</div>",
             unsafe_allow_html=True,
         )
-        st.markdown(
-            f"<div class='results-section-head'><div><span class='eyebrow'>DÉTAIL DE LA SOIRÉE</span>"
-            f"<h3>Les prono, match par match</h3></div><span class='results-count num'>{len(result_rows)} match(s)</span></div>"
-            f"{result_ticker}<div class='result-grid'>{''.join(cards)}</div>",
-            unsafe_allow_html=True,
-        )
+        if len(ordered_results) > 6:
+            st.caption("Les autres matchs sont disponibles dans « Détail match par match ».")
+        with st.expander("Détail match par match"):
+            cards = [result_card_html(row, games_meta, i) for i, (_, row) in enumerate(ordered_results.iterrows())]
+            st.markdown(f"{result_ticker}<div class='result-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
         recent = recent_results_rows(df_f, games_meta)
         if not recent.empty:
             with st.expander("Historique des 10 derniers prono"):
                 show_table(recent, hide_index=True)
 
 with tab_today:
+    st.markdown(
+        "<div class='matchs-heading'><span class='eyebrow'>PROCHAINES AFFICHES</span>"
+        "<h2>La soirée à venir</h2><p>Les matchs à venir, leurs probabilités et les paris Kelly associés.</p></div>",
+        unsafe_allow_html=True,
+    )
     upcoming = df_f[df_f.apply(lambda r: is_not_started(r, games_meta), axis=1)].copy()
     unknown_today = int(df_f.apply(lambda r: match_state(r, games_meta) == "unknown", axis=1).sum())
     if unknown_today:
@@ -2750,7 +2854,7 @@ with tab_today:
         stat_strip([("Prochaine soirée", str(soir["Date"].iloc[0])), ("Matchs", str(len(soir))),
                     ("Paris conseillés", str(len(paris))), ("À engager", f"{sum(b['montant'] for b in paris):.1f}% du capital"),
                     ("Premier match", soir["_heure"].iloc[0] or "-")])
-        st.markdown("<div class='sec'>→ À regarder en premier</div>" + render_match_card(spot, "spotlight", spot_label, False), unsafe_allow_html=True)
+        st.markdown("<div class='sec'>Affiche du soir</div>" + render_match_card(spot, "spotlight", spot_label, False), unsafe_allow_html=True)
 
         if st.session_state.get("spotlight_match") and st.button("Revenir au meilleur signal", key="btn_reset_spot"):
             st.session_state["spotlight_match"] = None
@@ -2762,7 +2866,7 @@ with tab_today:
             st.caption("Aucun autre match à venir pour cette sélection.")
         else:
             cards = [render_match_card(row, delay_idx=i) for i, (_, row) in enumerate(upcoming_rest.iterrows())]
-            st.markdown(f"<div class='sec'>→ Tous les autres</div><div class='posters'>{''.join(cards)}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='sec'>Tous les matchs</div><div class='posters'>{''.join(cards)}</div>", unsafe_allow_html=True)
 
 with tab_perf:
     st.caption("Bilan sur les matchs terminés dont le résultat est connu.")
@@ -2809,9 +2913,7 @@ with tab_perf:
             donut=(accuracy, "Réussite globale", f"{wins}/{total}"),
         )
 
-        tab_vue, tab_reg, tab_cal, tab_tend, tab_eq, tab_det = st.tabs(
-            ["Vue d'ensemble", "Régresseur", "Calibration", "Évolution", "Équipes", "Tableau complet"]
-        )
+        tab_vue, tab_tend, tab_det = st.tabs(["Vue d'ensemble", "Évolution", "Tableau complet"])
 
         with tab_vue:
             def _group_row(label: str, d: pd.DataFrame) -> dict:
@@ -2847,7 +2949,7 @@ with tab_perf:
                         use_container_width=True,
                     )
 
-        with tab_reg:
+        with tab_vue, st.expander("Régresseur"):
             reg = ordered.copy()
             reg["_pd"] = to_float(reg["Diff prédit"])
             reg["_rd"] = to_float(reg["Diff réel"])
@@ -2893,7 +2995,7 @@ with tab_perf:
                         hide_index=True,
                     )
 
-        with tab_cal:
+        with tab_vue, st.expander("Calibration"):
             cal = bucket_stats(ordered, "Prob_num")
             if not cal.empty:
                 cal = cal.rename(columns={"Moyenne": "Prob. annoncée (%)"})
@@ -2920,7 +3022,7 @@ with tab_perf:
                 use_container_width=True,
             )
 
-        with tab_eq:
+        with tab_vue, st.expander("Équipes"):
             upsets = upset_table(ordered)
             ranked = upsets[upsets["Matchs"] >= MIN_MATCHS_TEAM].head(10) if not upsets.empty else pd.DataFrame()
             if ranked.empty:
@@ -3065,7 +3167,7 @@ st.markdown(
 # DIAGNOSTIC (BARRE LATÉRALE)
 # ==============================================================================
 with st.expander("État des fichiers"):
-    st.write(f"Analyse : {'OK' if ANALYSIS_CSV.exists() else 'introuvable'}")
+    st.write(f"Prédictions : {'OK' if ANALYSIS_CSV.exists() else 'introuvable'}")
     st.write(f"Calendrier NBA : {'OK' if GAMES_CSV.exists() else 'introuvable'}")
     st.write(f"Blessures : {'OK' if INJURIES_CSV.exists() else 'introuvable'}")
     st.write(f"Lignes chargées : {len(df_ana)}")
