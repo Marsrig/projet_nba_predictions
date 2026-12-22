@@ -18,7 +18,7 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Pronos NBA",
     layout="wide",
-    page_icon="🏀",
+    page_icon="🌙",
     initial_sidebar_state="expanded",
 )
 
@@ -36,7 +36,7 @@ MIN_MATCHS_TEAM = 3
 DIFF_SCALE_MAX = 10.0
 HOOP = "<svg class='hoop-line' viewBox='0 0 80 96' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M18 8 C34 2 58 4 68 14 C76 26 72 48 60 56 C44 64 22 58 14 44 C8 32 10 18 18 8 Z' stroke='var(--primary)' stroke-width='2'/><path d='M26 24 C36 18 50 20 56 28' stroke='#E8702A' stroke-width='2' stroke-linecap='round'/><path d='M10 58 C26 50 54 50 70 58' stroke='#E8702A' stroke-width='4' stroke-linecap='round'/><path d='M20 58 C24 70 24 82 28 92 M40 58 C40 72 40 84 40 94 M60 58 C56 72 56 84 52 92 M28 74 C40 68 52 68 64 74' stroke='var(--muted)' stroke-width='1.5' stroke-linecap='round'/></svg>"
 BALL = "<svg class='ball-line' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 16 16 4 32 4 Z' stroke='#E8702A' stroke-width='2'/><path d='M4 32 C18 26 46 26 60 32 M32 4 C26 18 26 46 32 60 M12 14 C30 26 34 42 12 50 M52 14 C34 26 30 42 52 50' stroke='#E8702A' stroke-width='1.5' stroke-linecap='round'/></svg>"
-HERO_SCENE = "<svg class='hero-scene' viewBox='0 0 140 160' fill='none' xmlns='http://www.w3.org/2000/svg'><g class='line-draw'><path d='M70 10 C104 10 124 38 116 72 C108 106 70 120 42 96 C14 72 22 34 50 20 C70 10 94 16 104 34' stroke='var(--primary)' stroke-width='1.5' opacity='0.35'/></g><g transform='translate(38 24) scale(.78)'><g class='line-draw'><path d='M18 8 C34 2 58 4 68 14 C76 26 72 48 60 56 C44 64 22 58 14 44 C8 32 10 18 18 8 Z' stroke='var(--primary)' stroke-width='2'/><path d='M26 24 C36 18 50 20 56 28' stroke='#E8702A' stroke-width='2' stroke-linecap='round'/><path d='M10 58 C26 50 54 50 70 58' stroke='#E8702A' stroke-width='4' stroke-linecap='round'/><path d='M20 58 C24 70 24 82 28 92 M40 58 C40 72 40 84 40 94 M60 58 C56 72 56 84 52 92 M28 74 C40 68 52 68 64 74' stroke='var(--muted)' stroke-width='1.5' stroke-linecap='round'/></g></g><g transform='translate(2 96) scale(.52)'><g class='float-slow'><path d='M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 16 16 4 32 4 Z' stroke='#E8702A' stroke-width='2'/><path d='M4 32 C18 26 46 26 60 32 M32 4 C26 18 26 46 32 60 M12 14 C30 26 34 42 12 50 M52 14 C34 26 30 42 52 50' stroke='#E8702A' stroke-width='1.5' stroke-linecap='round'/></g></g><g class='float-slower'><path d='M122 18 C124 24 126 26 132 28 C126 30 124 32 122 38 C120 32 118 30 112 28 C118 26 120 24 122 18 Z' stroke='#C4A96E' stroke-width='1.5'/></g><g class='float-slow'><path d='M70 142 C80 132 94 132 104 142 C114 132 130 136 132 148 C118 156 84 156 70 142 Z' stroke='var(--muted)' stroke-width='1.5'/></g></svg>"
+HERO_SCENE = "<svg class='hero-scene' viewBox='0 0 140 160' fill='none' xmlns='http://www.w3.org/2000/svg'><g class='line-draw'><path d='M70 10 C104 10 124 38 116 72 C108 106 70 120 42 96 C14 72 22 34 50 20 C70 10 94 16 104 34' stroke='var(--primary)' stroke-width='1.5' opacity='0.35'/></g><g class='float-slower'><path d='M112 34 C100 38 96 54 106 64 C116 74 132 66 134 52 C126 58 116 54 114 44 C112 40 112 36 112 34 Z' stroke='#C4A96E' stroke-width='1.5'/></g><g class='float-slow'><path d='M30 104 C38 98 50 100 56 108 C50 116 38 118 30 112 C26 108 26 108 30 104 Z' stroke='#E8702A' stroke-width='1.5'/></g><g class='float-slower'><path d='M122 18 C124 24 126 26 132 28 C126 30 124 32 122 38 C120 32 118 30 112 28 C118 26 120 24 122 18 Z' stroke='#C4A96E' stroke-width='1.5'/></g><g class='float-slow'><path d='M70 142 C80 132 94 132 104 142 C114 132 130 136 132 148 C118 156 84 156 70 142 Z' stroke='var(--muted)' stroke-width='1.5'/></g></svg>"
 
 TIMEZONES = {
     "Montréal (HE)": "America/Montreal",
@@ -139,28 +139,28 @@ BASE_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  --bg: #160414;
-  --card: #1F0F2B;
-  --card-2: #190B24;
-  --surface: #2F1D3D;
-  --primary: #7B5BA8;
-  --home-bar: #634789;
+  --bg: #151221;
+  --card: #211A2E;
+  --card-2: #1A1426;
+  --surface: #2E2540;
+  --primary: #8B7CC8;
+  --home-bar: #6C5CE7;
   --home-text: #C9B2F0;
-  --away-bar: #8B3A38;
-  --away-text: #E9A29F;
-  --win: #6D9A6B;
-  --loss: #C4605D;
-  --pending: #C4A96E;
-  --text: #EDE6DA;
-  --muted: #A499A9;
-  --line: rgba(233, 225, 210, 0.12);
-  --line-strong: rgba(233, 225, 210, 0.22);
+  --away-bar: #B85C58;
+  --away-text: #F0B4AE;
+  --win: #7FC08A;
+  --loss: #E08A82;
+  --pending: #D9B36C;
+  --text: #F1E9DC;
+  --muted: #B7A99A;
+  --line: rgba(241, 233, 220, 0.12);
+  --line-strong: rgba(241, 233, 220, 0.22);
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {--bg:#F7F2E8;--card:#FFFDF8;--card-2:#FBF7EE;--surface:#E9E0D2;--primary:#5B21A6;--home-bar:#5B21A6;--home-text:#43187A;--away-bar:#C0362C;--away-text:#99231B;--win:#6D9A6B;--loss:#C4605D;--pending:#C4A96E;--text:#2A2320;--muted:#6E6258;--line:#6B5A7326;--line-strong:#6B5A7355;}
+  :root {--bg:#F7F2E8;--card:#FFFDF8;--card-2:#FBF7EE;--surface:#E9E0D2;--primary:#4F46A5;--home-bar:#4F46A5;--home-text:#3730A3;--away-bar:#C0362C;--away-text:#99231B;--win:#2F7D4F;--loss:#B84A42;--pending:#A96F14;--text:#2A2320;--muted:#6E6258;--line:#6B5A7326;--line-strong:#6B5A7355;}
 }
 
 header[data-testid="stHeader"] {
@@ -774,6 +774,24 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   from { transform:translateY(-4px); }
   to { transform:translateY(2px); }
 }
+
+.ticker-chip { min-width:190px; }
+.ticker-chip.win { background:color-mix(in srgb, var(--win) 10%, var(--card)); border-color:var(--win); }
+.ticker-chip.loss { background:color-mix(in srgb, var(--loss) 10%, var(--card)); border-color:var(--loss); }
+.ticker-chip.pending { background:color-mix(in srgb, var(--pending) 12%, var(--card)); border-color:var(--pending); }
+.ticker-status {
+  display:inline-block; align-self:flex-start; margin-bottom:.3rem; padding:.12rem .45rem;
+  border-radius:999px; font-family:var(--font-ui) !important; font-size:.65rem;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+}
+.ticker-chip.win .ticker-status { background:var(--win); color:var(--bg); }
+.ticker-chip.loss .ticker-status { background:var(--loss); color:var(--bg); }
+.ticker-chip.pending .ticker-status { background:var(--pending); color:var(--bg); }
+.badge { font-weight:700; }
+.badge-win { background:color-mix(in srgb, var(--win) 12%, var(--card)); }
+.badge-loss { background:color-mix(in srgb, var(--loss) 12%, var(--card)); }
+.badge-pending { background:color-mix(in srgb, var(--pending) 14%, var(--card)); }
+.hero-scene { width:110px; height:130px; }
 </style>
 """
 
@@ -1333,13 +1351,16 @@ def yesterday_ticker_html(df: pd.DataFrame, games_meta: dict) -> tuple[str, str,
             wins += css == "yesterday-win"
             losses += css == "yesterday-loss"
 
+        status_icon = {"win": "✓", "loss": "✕", "pending": "•"}[box_class]
+        status_label = {"win": "BON", "loss": "RATÉ", "pending": "EN ATTENTE"}[box_class]
         score = format_score(match, meta, row) or f"{match} · Terminé"
         pred = _text(row.get("Équipe prédite")) or "-"
         prob = _num(row.get("Prob (%)"))
         prob_text = f" ({prob:.0f}%)" if pd.notna(prob) else ""
 
         cars.append(
-            f"<div class='ticker-chip {box_class}' role='button' tabindex='0' title='{html.escape(match)}'>"
+            f"<div class='ticker-chip {box_class}' role='button' tabindex='0' title='{html.escape(match)} · {status_label}'>"
+            f"<span class='ticker-status'>{status_icon} {status_label}</span>"
             f"<span class='score'>{html.escape(score)}</span>"
             f"<span class='meta'>Prévu : {html.escape(pred)}{prob_text}</span>"
             f"</div>"
@@ -1355,7 +1376,9 @@ def yesterday_ticker_html(df: pd.DataFrame, games_meta: dict) -> tuple[str, str,
     else:
         mood = "Soirée compliquée hier."
 
-    title = f"Hier ({target.strftime('%d/%m/%Y')}) · {wins}V – {losses}D"
+    win_label = "bon" if wins == 1 else "bons"
+    loss_label = "raté" if losses == 1 else "ratés"
+    title = f"Hier ({target.strftime('%d/%m/%Y')}) · {wins} {win_label} · {losses} {loss_label}"
     if pending:
         title += f" · {pending} en attente"
 
@@ -1784,8 +1807,8 @@ st.markdown(
 )
 col_f, col_tz, col_th, _ = st.columns([1, 1.4, 1, 2], vertical_alignment="bottom")
 theme = col_th.selectbox("Thème", ["Auto", "Clair", "Sombre"], key="theme")
-LIGHT = "--bg:#F7F2E8;--card:#FFFDF8;--card-2:#FBF7EE;--surface:#E9E0D2;--primary:#5B21A6;--home-bar:#5B21A6;--home-text:#43187A;--away-bar:#C0362C;--away-text:#99231B;--win:#6D9A6B;--loss:#C4605D;--pending:#C4A96E;--text:#2A2320;--muted:#6E6258;--line:#6B5A7326;--line-strong:#6B5A7355"
-DARK = "--bg:#160414;--card:#1F0F2B;--card-2:#190B24;--surface:#2F1D3D;--primary:#7B5BA8;--home-bar:#634789;--home-text:#C9B2F0;--away-bar:#8B3A38;--away-text:#E9A29F;--win:#6D9A6B;--loss:#C4605D;--pending:#C4A96E;--text:#EDE6DA;--muted:#A499A9;--line:#e9e1d21f;--line-strong:#e9e1d238"
+LIGHT = "--bg:#F7F2E8;--card:#FFFDF8;--card-2:#FBF7EE;--surface:#E9E0D2;--primary:#4F46A5;--home-bar:#4F46A5;--home-text:#3730A3;--away-bar:#C0362C;--away-text:#99231B;--win:#2F7D4F;--loss:#B84A42;--pending:#A96F14;--text:#2A2320;--muted:#6E6258;--line:#6B5A7326;--line-strong:#6B5A7355"
+DARK = "--bg:#151221;--card:#211A2E;--card-2:#1A1426;--surface:#2E2540;--primary:#8B7CC8;--home-bar:#6C5CE7;--home-text:#C9B2F0;--away-bar:#B85C58;--away-text:#F0B4AE;--win:#7FC08A;--loss:#E08A82;--pending:#D9B36C;--text:#F1E9DC;--muted:#B7A99A;--line:#F1E9DC1F;--line-strong:#F1E9DC38"
 if theme != "Auto":
     st.markdown(f"<style>:root{{{LIGHT if theme == 'Clair' else DARK}}}</style>", unsafe_allow_html=True)
 with col_tz:
