@@ -145,9 +145,9 @@ BASE_CSS = """
   --card-2: #1B171F;
   --surface: #2C2530;
   --primary: #5A5A66;
-  --home-bar: #5A5A66;
-  --home-text: #D8D8E0;
-  --away-bar: #A86F78;
+  --home-bar: #7C6FD0;
+  --home-text: #D8D8F0;
+  --away-bar: #D98A8A;
   --away-text: #F0C4CC;
   --win: #8FBC9A;
   --loss: #D98A8A;
@@ -161,7 +161,7 @@ BASE_CSS = """
 }
 
 @media (prefers-color-scheme: light) {
-  :root {--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33;}
+  :root {--bg:#F5F3EF;--card:#FFFFFF;--card-2:#F8F6F2;--surface:#E9E5DF;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33;}
 }
 
 header[data-testid="stHeader"] {
@@ -1194,6 +1194,25 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   to { opacity:1; transform:translateY(0); }
 }
 @keyframes lineDraw { to { stroke-dashoffset:0; } }
+
+.stat-value, .score-led, .ticker-chip .score { animation:numberIn .45s ease both; }
+.poster:hover .hoop-line path, .poster:hover .ball-line path {
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  animation:lineDraw 1.2s ease forwards;
+}
+.fill { transition:filter .25s ease; }
+.poster:hover .fill, .pbar:hover .pbar-home, .pbar:hover .pbar-away { filter:brightness(1.08); }
+.ticker-chip-active .ticker-status { animation:statusPulse .6s ease; }
+.pbar-home, .pbar-away {
+  color:var(--bg) !important;
+  transition:width .5s ease, filter .25s ease;
+}
+@keyframes numberIn {
+  from { opacity:0; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes statusPulse { 50% { transform:scale(1.08); } }
 </style>
 """
 
@@ -2209,8 +2228,8 @@ st.markdown(
 )
 col_f, col_tz, col_th, _ = st.columns([1, 1.4, 1, 2], vertical_alignment="bottom")
 theme = col_th.selectbox("Thème", ["Auto", "Clair", "Sombre"], key="theme")
-LIGHT = "--bg:#F7F3EC;--card:#FFFCF7;--card-2:#F5EFE6;--surface:#EEE5DA;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33"
-DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#5A5A66;--home-bar:#5A5A66;--home-text:#D8D8E0;--away-bar:#A86F78;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
+LIGHT = "--bg:#F5F3EF;--card:#FFFFFF;--card-2:#F8F6F2;--surface:#E9E5DF;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33"
+DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#5A5A66;--home-bar:#7C6FD0;--home-text:#D8D8F0;--away-bar:#D98A8A;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
 if theme != "Auto":
     st.markdown(f"<style>:root{{{LIGHT if theme == 'Clair' else DARK}}}</style>", unsafe_allow_html=True)
 with col_tz:
@@ -2326,7 +2345,9 @@ def tug_html(prob: float, side: str, teams: list[str]) -> str:
     home = float(np.clip(prob if side == "Domicile" else 100 - prob, 0, 100))
     mot = "Au buzzer !" if abs(home - 50) < 8 else ("Avantage net" if abs(home - 50) < 22 else "Gros dunk en vue")
     # le ballon marque la frontière entre les deux probabilités
-    return (f"<div class='court' style='--p:{home:.0f}%'>{HOOP}<div class='track'><div class='fill'></div>"
+    away = 100 - home
+    label = f"Domicile : {home:.0f}% · Extérieur : {away:.0f}%"
+    return (f"<div class='court' style='--p:{home:.0f}%' title='{label}' aria-label='{label}'>{HOOP}<div class='track'><div class='fill'></div>"
             f"<div class='bball'>{BALL}</div></div><span class='flip'>{HOOP}</span></div><div class='mot'>{mot}</div>")
 
 
