@@ -16,9 +16,9 @@ import streamlit.components.v1 as components
 # CONFIGURATION
 # ==============================================================================
 st.set_page_config(
-    page_title="Pronos NBA",
+    page_title="Pronostics NBA",
     layout="wide",
-    page_icon="🏀",
+    page_icon=str(Path(__file__).resolve().parent / "assets" / "basketball.svg"),
     initial_sidebar_state="expanded",
 )
 
@@ -144,9 +144,9 @@ BASE_CSS = """
   --card: #211C24;
   --card-2: #1B171F;
   --surface: #2C2530;
-  --primary: #5A5A66;
-  --home-bar: #7C6FD0;
-  --home-text: #D8D8F0;
+  --primary: #8B6FC0;
+  --home-bar: #8C82D8;
+  --home-text: #E2DDF4;
   --away-bar: #D98A8A;
   --away-text: #F0C4CC;
   --win: #8FBC9A;
@@ -161,7 +161,7 @@ BASE_CSS = """
 }
 
 @media (prefers-color-scheme: light) {
-  :root {--bg:#F5F3EF;--card:#FFFFFF;--card-2:#F8F6F2;--surface:#E9E5DF;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33;}
+  :root {--bg:#F7F4F8;--card:#FFFFFF;--card-2:#F4F0F7;--surface:#E9E2EE;--primary:#5B3A8E;--home-bar:#6D4AA2;--home-text:#43187A;--away-bar:#B85A50;--away-text:#8F3D35;--win:#4F7A5A;--loss:#A34A4A;--pending:#9A6A2A;--text:#241B2E;--muted:#6E6258;--line:#241B2E1A;--line-strong:#241B2E33;}
 }
 
 header[data-testid="stHeader"] {
@@ -280,7 +280,7 @@ html, body, .stApp { font-family: var(--font-ui) !important; }
   transition: width 0.45s ease;
 }
 
-/* 5 derniers pronos (LED) */
+/* 5 derniers pronostics */
 .form-pill {
   display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.18rem 0.65rem; border-radius: 999px;
@@ -1441,6 +1441,16 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   .result-row-match, .result-row-prediction { grid-column:1/-1; }
   .result-row-score { grid-column:2; grid-row:1; }
 }
+
+/* Ballon dessiné et rail de l'app.py d'origine */
+.poster.match-card .court { margin:1.1rem 0 .35rem !important; gap:.45rem; }
+.poster.match-card .track { height:10px; background:color-mix(in srgb,var(--away-bar) 65%,var(--surface)); }
+.poster.match-card .fill { background:var(--home-bar); }
+.poster.match-card .bball { width:28px; height:28px; }
+.poster.match-card .bball .ball-line { width:28px; height:28px; }
+.poster.match-card .hoop-line { width:32px; height:40px; }
+.poster.match-card .mot { font-size:.72rem; }
+.poster.match-card .flip { opacity:.75; }
 </style>
 """
 
@@ -1842,11 +1852,11 @@ def prediction_outcome(row: pd.Series) -> tuple[str, str, str]:
     pred = _text(row.get("Équipe prédite"))
     real = _text(row.get("Vrai vainqueur"))
     if result in {"GAGNÉ", "GAGNE", "WON", "WIN", "1", "TRUE", "VRAI", "OK"}:
-        return "yesterday-win", "✓", "Bon prono"
+        return "yesterday-win", "✓", "Bon pronostic"
     if result in {"PERDU", "LOST", "LOSS", "0", "FALSE", "FAUX", "KO"}:
         return "yesterday-loss", "✕", "Raté"
     if pred and _has_settled_result(row):
-        return ("yesterday-win", "✓", "Bon prono") if same_team(pred, real) \
+        return ("yesterday-win", "✓", "Bon pronostic") if same_team(pred, real) \
             else ("yesterday-loss", "✕", "Raté")
     return "yesterday-pending", "•", "En attente"
 
@@ -1875,7 +1885,7 @@ def last_five_dots_html(df: pd.DataFrame, games_meta: dict) -> str:
         dots.append(f"<span class='form-dot {cls}' title='{html.escape(tip)}'></span>")
 
     return (
-        f"<span class='form-pill' title='Les {len(last5)} derniers pronos réglés'>"
+        f"<span class='form-pill' title='Les {len(last5)} derniers pronostics réglés'>"
         f"<span>5 derniers ({wins}/{len(last5)})</span>"
         f"<span class='form-dots'>{''.join(dots)}</span>"
         f"</span>"
@@ -2031,7 +2041,7 @@ def yesterday_ticker_html(df: pd.DataFrame, games_meta: dict) -> tuple[str, str,
     if settled_n == 0:
         mood = "On attend encore les scores officiels."
     elif wins / settled_n >= 0.75:
-        mood = "Grosse soirée hier."
+        mood = "Bonne soirée hier."
     elif wins / settled_n >= 0.50:
         mood = "Soirée correcte."
     else:
@@ -2112,7 +2122,7 @@ def result_card_html(row: pd.Series, games_meta: dict, delay_idx: int = 0) -> st
         f"<div class='result-prediction'><span>Pronostic</span><strong>{html.escape(pred)}</strong><em class='num'>{prob_text}</em></div>"
         f"<div class='result-actual'><span>Vainqueur réel</span><strong>{html.escape(real)}</strong></div>"
         f"{prob_bar_html(row)}"
-        f"<details class='result-drawer'><summary>Détail du prono</summary>"
+        f"<details class='result-drawer'><summary>Détail du pronostic</summary>"
         f"<div class='result-drawer-body'>{diff_block_html(row)}{odds_block_html(row)}</div></details>"
         f"</article>"
     )
@@ -2576,6 +2586,8 @@ df_ana = load_analysis_data(ANALYSIS_CSV)
 df_inj_raw = load_injuries_data(INJURIES_CSV)
 games_meta = load_games_data(GAMES_CSV)
 
+yesterday_title, yesterday_ticker, yesterday_mood = yesterday_ticker_html(df_ana, games_meta)
+last5_html = last_five_dots_html(df_ana, games_meta)
 TEAM_FORM = team_form_map(df_ana, games_meta, n=5)
 B2B_MAP = b2b_set(df_ana)
 
@@ -2583,25 +2595,35 @@ a_venir = df_ana[df_ana.apply(lambda r: is_not_started(r, games_meta), axis=1)].
 n_next = int((a_venir["Date"] == a_venir["Date"].min()).sum()) if len(a_venir) else 0
 st.markdown(
     f"<nav class='brand'><span class='brand-identity'>{BRAND_BALL}<span>PRONOS<b>/</b>NBA</span></span>"
-    "<span class='brand-tagline'>Lecture du jeu · Décision éclairée</span></nav>"
+    "<span>Stats + Kelly + Forme</span></nav>"
     f"<header class='hero'><div class='hero-copy'><span class='hero-kicker'>PRONOS NBA · TABLEAU DE BORD</span>"
-    "<h1>Tes résultats, <em>en clair.</em></h1>"
-    "<p>Le bilan de tes prono, les probabilités et la prochaine soirée — dans un tableau de bord lisible.</p>"
-    f"<span class='hero-meta num'>{n_next} match(s) à venir · Stats + Kelly + Forme</span></div>{HERO_SCENE}"
+    "<h1>Nombre de matchs dans la soirée <em>({n_next})</em></h1>"
+    "<p>Le bilan de tes pronostics, les probabilités et la prochaine soirée — dans un tableau de bord lisible.</p></div>{HERO_SCENE}"
     "<div class='warn'><strong>Les paris comportent des risques.</strong> "
     "Les cotes sont construites pour avantager les bookmakers sur la durée. Ici, c'est un projet de statistiques, pas des conseils. "
-    "Cotes et blessures datent de ce matin : vérifie-les avant de miser. Ne mise jamais l'argent dont tu as besoin. Besoin d'aide : Joueurs Info Service, 09 74 75 13 13.</div></header>",
+    "Les cotes et les blessures sont datées de ce matin : vérifie-les avant de miser. Ne mise jamais l'argent dont tu as besoin. Besoin d'aide : Joueurs Info Service, 09 74 75 13 13.</div></header>",
     unsafe_allow_html=True,
 )
 col_f, col_tz, col_th, _ = st.columns([1, 1.4, 1, 2], vertical_alignment="bottom")
 theme = col_th.selectbox("Thème", ["Auto", "Clair", "Sombre"], key="theme")
-LIGHT = "--bg:#F5F3EF;--card:#FFFFFF;--card-2:#F8F6F2;--surface:#E9E5DF;--primary:#2F2A33;--home-bar:#2F2A33;--home-text:#1F1B1A;--away-bar:#A34A4A;--away-text:#7A3434;--win:#4F7A5A;--loss:#A34A4A;--pending:#A98A4A;--text:#1F1B1A;--muted:#6E6258;--line:#1F1B1A1A;--line-strong:#1F1B1A33"
-DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#5A5A66;--home-bar:#7C6FD0;--home-text:#D8D8F0;--away-bar:#D98A8A;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
+LIGHT = "--bg:#F7F4F8;--card:#FFFFFF;--card-2:#F4F0F7;--surface:#E9E2EE;--primary:#5B3A8E;--home-bar:#6D4AA2;--home-text:#43187A;--away-bar:#B85A50;--away-text:#8F3D35;--win:#4F7A5A;--loss:#A34A4A;--pending:#9A6A2A;--text:#241B2E;--muted:#6E6258;--line:#241B2E1A;--line-strong:#241B2E33"
+DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#8B6FC0;--home-bar:#8C82D8;--home-text:#E2DDF4;--away-bar:#D98A8A;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
 if theme != "Auto":
     st.markdown(f"<style>:root{{{LIGHT if theme == 'Clair' else DARK}}}</style>", unsafe_allow_html=True)
 with col_tz:
     fuseau_choisi = st.selectbox("Fuseau horaire", list(TIMEZONES), index=0, key="fuseau_choisi")
 TZ_AFFICHAGE = ZoneInfo(TIMEZONES[fuseau_choisi])
+
+if yesterday_ticker:
+    st.markdown(
+        f"<div class='recap-head'>"
+        f"<span style='display:inline-flex;align-items:center;flex-wrap:wrap;gap:0.55rem'>"
+        f"<strong>{html.escape(yesterday_title)}</strong>{last5_html}</span>"
+        f"<span><span class='badge badge-win'>Bon</span><span class='badge badge-loss'>Raté</span>"
+        f"<span class='badge badge-pending'>En attente</span></span></div>"
+        f"{yesterday_ticker}<div class='mood-note'>{html.escape(yesterday_mood)}</div>",
+        unsafe_allow_html=True,
+    )
 
 if df_ana.empty:
     st.error(f"Fichier introuvable ou vide : {ANALYSIS_CSV}. Lance d'abord run_live_pipeline.py.")
@@ -2693,7 +2715,7 @@ def tug_html(prob: float, side: str, teams: list[str]) -> str:
     if pd.isna(prob) or side == "Inconnu":
         return ""
     home = float(np.clip(prob if side == "Domicile" else 100 - prob, 0, 100))
-    mot = "Au buzzer !" if abs(home - 50) < 8 else ("Avantage net" if abs(home - 50) < 22 else "Gros dunk en vue")
+    mot = "Équilibre serré" if abs(home - 50) < 8 else ("Avantage net" if abs(home - 50) < 22 else "Forte domination")
     # le ballon marque la frontière entre les deux probabilités
     away = 100 - home
     label = f"Domicile : {home:.0f}% · Extérieur : {away:.0f}%"
@@ -2723,7 +2745,7 @@ def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
         f"<article class='poster match-card {extra_class}' style='animation-delay:{min(delay_idx * .07, .6):.2f}s'>"
         f"<div class='p-top'><span>{head}{html.escape(when)}</span><span>{game_badges_html(row, B2B_MAP)}</span></div>"
         f"<div class='duel'>{halves[0]}<i>vs</i>{halves[1]}</div>"
-        f"<div class='match-prob-label'>Probabilités du modèle</div>{prob_bar_html(row)}"
+        f"<div class='match-prob-label'>Probabilités du modèle</div>{tug_html(prob, side, teams)}"
         f"{verdict_html(_text(row.get('Date')), match)}"
         f"<details class='card-drawer'{' open' if default_open else ''}><summary>Détails du match</summary>"
         f"<div class='drawer-body'>{diff_block_html(row)}{odds_block_html(row)}"
@@ -2771,7 +2793,7 @@ with tab_results:
             f"<div class='result-metric loss'><span>Ratés</span><strong class='num'>{summary['losses']}</strong></div>"
             f"<div class='result-metric pending'><span>En attente</span><strong class='num'>{summary['pending']}</strong></div>"
             f"</div></section>"
-            f"<div class='results-section-head results-section-head-compact'><div><span class='eyebrow'>DERNIERS PRONO</span>"
+            f"<div class='results-section-head results-section-head-compact'><div><span class='eyebrow'>DERNIERS PRONOSTICS</span>"
             f"<h3>La soirée en un coup d'œil</h3></div><span class='results-count num'>{len(result_rows)} match(s)</span></div>"
             f"<div class='result-list'>{''.join(compact_rows)}</div>",
             unsafe_allow_html=True,
@@ -2783,7 +2805,7 @@ with tab_results:
             st.markdown(f"{result_ticker}<div class='result-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
         recent = recent_results_rows(df_f, games_meta)
         if not recent.empty:
-            with st.expander("Historique des 10 derniers prono"):
+            with st.expander("Historique des 10 derniers pronostics"):
                 show_table(recent, hide_index=True)
 
 with tab_today:
