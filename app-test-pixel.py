@@ -792,6 +792,35 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
 .badge-loss { background:color-mix(in srgb, var(--loss) 12%, var(--card)); }
 .badge-pending { background:color-mix(in srgb, var(--pending) 14%, var(--card)); }
 .hero-scene { width:110px; height:130px; }
+
+body { background:var(--bg) !important; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background:transparent !important; }
+.block-container { position:relative; isolation:isolate; }
+.block-container > *:not(#celestial-bg) { position:relative; z-index:1; }
+#celestial-bg { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#celestial-bg .celestial-star {
+  position:absolute; width:22px; height:22px; padding:0; border:0; background:transparent;
+  pointer-events:auto; cursor:pointer; opacity:.65; animation:celestialFloat 8s ease-in-out infinite;
+}
+#celestial-bg .celestial-star svg { display:block; width:100%; height:100%; }
+#celestial-bg .celestial-star:hover { opacity:1; }
+#celestial-bg .celestial-star.collected { opacity:0; pointer-events:none; }
+#celestial-counter {
+  position:fixed; left:16px; bottom:16px; z-index:10000; padding:.35rem .6rem;
+  border:1px solid var(--line-strong); border-radius:999px; background:var(--card); color:var(--text);
+  box-shadow:0 8px 20px color-mix(in srgb, var(--primary) 6%, transparent);
+  font-family:var(--font-mono) !important; font-size:.7rem;
+}
+@keyframes celestialFloat {
+  0%, 100% { transform:translateY(0); }
+  50% { transform:translateY(-6px); }
+}
+[data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stVegaLiteChart"], [data-testid="stPlotlyChart"] {
+  border:1px solid var(--line-strong); border-radius:18px; overflow:hidden; background:var(--card);
+}
+.stAlert, [data-testid="stAlert"] { border:1px solid var(--line-strong); border-radius:16px; background:var(--card); }
+[data-testid="stMetric"] { border:1px solid var(--line-strong); border-radius:18px; background:var(--card); padding:1rem; }
+[data-testid="stExpander"] { border:1px solid var(--line-strong); border-radius:16px; background:var(--card); }
 </style>
 """
 
@@ -1977,6 +2006,8 @@ FX = r"""
  document.addEventListener('click',e=>{const t=e.target.closest('.stButton button,[data-baseweb="tab"]');if(!t)return;const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);});
  document.addEventListener('click',e=>{const chip=e.target.closest('.ticker-chip');if(!chip)return;showTickerChip(chip);const r=chip.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,6);});
  document.addEventListener('keydown',e=>{const chip=e.target.closest?.('.ticker-chip');if(!chip||e.target!==chip||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();showTickerChip(chip);});
+ const ensureCelestial=()=>{if(document.getElementById('celestial-bg'))return;let collected=0;document.getElementById('celestial-counter')?.remove();const layer=document.createElement('div');layer.id='celestial-bg';const host=document.querySelector('.block-container')||document.body;host.appendChild(layer);const starSvg=`<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2 Z' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round'/></svg>`;const positions=[[4,18],[12,32],[88,22],[94,40],[8,68],[92,74],[20,58],[80,62]];const updateCounter=()=>{let counter=document.getElementById('celestial-counter');if(!counter){counter=document.createElement('div');counter.id='celestial-counter';counter.setAttribute('role','status');counter.setAttribute('aria-live','polite');document.body.appendChild(counter);}counter.textContent=`Étoiles : ${collected}/${positions.length}`;};updateCounter();positions.forEach((pos,i)=>{const star=document.createElement('button');star.type='button';star.className='celestial-star';star.style.left=pos[0]+'%';star.style.top=pos[1]+'%';star.style.animationDelay=(i*.7)+'s';star.style.color=colors[i%colors.length];star.innerHTML=starSvg;star.setAttribute('aria-label',`Recueillir l’étoile ${i+1}`);star.addEventListener('click',()=>{if(star.classList.contains('collected'))return;star.classList.add('collected');collected++;updateCounter();if(reduced()){star.remove();}else{star.animate([{transform:'scale(1)',opacity:.8},{transform:'scale(1.5)',opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>star.remove();}});layer.appendChild(star);});};
+ ensureCelestial();if('MutationObserver' in window){new MutationObserver(()=>{if(!document.getElementById('celestial-bg'))ensureCelestial();}).observe(document.body,{childList:true,subtree:true});}
 })();
 """
 components.html(f"<script>const d=window.parent.document;if(!d.getElementById('fx')){{const s=d.createElement('script');s.id='fx';s.textContent={json.dumps(FX)};d.body.appendChild(s);}}</script>", height=0)
