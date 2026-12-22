@@ -18,7 +18,7 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Pronostics NBA",
     layout="wide",
-    page_icon=str(Path(__file__).resolve().parent / "assets" / "basketball.svg"),
+    page_icon=None,
     initial_sidebar_state="expanded",
 )
 
@@ -34,10 +34,6 @@ MAX_TRUSTED_EV_PCT = 15.0
 MIN_BETS_FOR_CONCLUSION = 30
 MIN_MATCHS_TEAM = 3
 DIFF_SCALE_MAX = 10.0
-HOOP = "<svg class='hoop-line' viewBox='0 0 80 96' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M18 8 C34 2 58 4 68 14 C76 26 72 48 60 56 C44 64 22 58 14 44 C8 32 10 18 18 8 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M26 24 C36 18 50 20 56 28' stroke='var(--primary)' stroke-width='1.5' stroke-linecap='round'/><path d='M10 58 C26 50 54 50 70 58' stroke='var(--primary)' stroke-width='3' stroke-linecap='round'/><path d='M20 58 C24 70 24 82 28 92 M40 58 C40 72 40 84 40 94 M60 58 C56 72 56 84 52 92 M28 74 C40 68 52 68 64 74' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
-BALL = "<svg class='ball-line' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M32 4 C48 4 60 16 60 32 C60 48 48 60 32 60 C16 60 4 48 4 32 C4 16 16 4 32 4 Z' stroke='var(--text)' stroke-width='1.5'/><path d='M4 32 C18 26 46 26 60 32 M32 4 C26 18 26 46 32 60 M12 14 C30 26 34 42 12 50 M52 14 C34 26 30 42 52 50' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
-BRAND_BALL = "<svg class='brand-ball' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='12' stroke='var(--text)' stroke-width='1.5'/><path d='M4 16 C10 13 22 13 28 16 M16 4 C13 10 13 22 16 28 M8 8 C14 13 18 19 8 24 M24 8 C18 13 14 19 24 24' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></svg>"
-HERO_SCENE = "<svg class='hero-scene' viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'><g class='line-draw'><circle cx='60' cy='60' r='38' stroke='var(--text)' stroke-width='1.5'/><path d='M22 60 C38 52 82 52 98 60 M60 22 C52 38 52 82 60 98 M36 36 C52 50 68 70 36 84 M84 36 C68 50 52 70 84 84' stroke='var(--muted)' stroke-width='1.2' stroke-linecap='round'/></g></svg>"
 
 TIMEZONES = {
     "Montréal (HE)": "America/Montreal",
@@ -49,13 +45,13 @@ TIMEZONES = {
 UPSET_WIN_THRESHOLD = 35.0
 UPSET_LOSS_THRESHOLD = 65.0
 
-CHART_MAIN = "#A08A5E"
-CHART_ALT = "#7D5BA6"
-CHART_FLAT = "#6D9A6B"
-CHART_CONF = "#C4605D"
-CHART_OPT = "#5AA6A0"
-CHART_ODDS = "#D4A359"
-CHART_REF = "#8A8294"
+CHART_MAIN = "#F97316"
+CHART_ALT = "#7C3AED"
+CHART_FLAT = "#16A34A"
+CHART_CONF = "#DC2626"
+CHART_OPT = "#0D9488"
+CHART_ODDS = "#F59E0B"
+CHART_REF = "#A8A29E"
 
 PROB_BINS = [0.0, 50.0, 60.0, 70.0, 75.0, 80.0, 101.0]
 PROB_LABELS = ["0-49,9%", "50-59,9%", "60-69,9%", "70-74,9%", "75-79,9%", "80%+"]
@@ -140,28 +136,28 @@ BASE_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  --bg: #171419;
-  --card: #211C24;
-  --card-2: #1B171F;
-  --surface: #2C2530;
-  --primary: #8B6FC0;
-  --home-bar: #8C82D8;
-  --home-text: #E2DDF4;
-  --away-bar: #D98A8A;
-  --away-text: #F0C4CC;
-  --win: #8FBC9A;
-  --loss: #D98A8A;
-  --pending: #D0B27A;
-  --text: #F1E9E2;
-  --muted: #B7A99A;
-  --line: rgba(241, 233, 226, 0.12);
-  --line-strong: rgba(241, 233, 226, 0.20);
+  --bg: #1C1425;
+  --card: #2A1D35;
+  --card-2: #241830;
+  --surface: #3A2948;
+  --primary: #C4B5FD;
+  --home-bar: #A78BFA;
+  --home-text: #EDE9FE;
+  --away-bar: #FB923C;
+  --away-text: #FFEDD5;
+  --win: #86EFAC;
+  --loss: #FCA5A5;
+  --pending: #FCD34D;
+  --text: #FFF7ED;
+  --muted: #D6C9D8;
+  --line: rgba(255, 247, 237, 0.12);
+  --line-strong: rgba(255, 247, 237, 0.20);
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {--bg:#F7F4F8;--card:#FFFFFF;--card-2:#F4F0F7;--surface:#E9E2EE;--primary:#5B3A8E;--home-bar:#6D4AA2;--home-text:#43187A;--away-bar:#B85A50;--away-text:#8F3D35;--win:#4F7A5A;--loss:#A34A4A;--pending:#9A6A2A;--text:#241B2E;--muted:#6E6258;--line:#241B2E1A;--line-strong:#241B2E33;}
+  :root {--bg:#FFF9F2;--card:#FFFFFF;--card-2:#FFF3E6;--surface:#F3E8DA;--primary:#7C3AED;--home-bar:#7C3AED;--home-text:#5B21B6;--away-bar:#F97316;--away-text:#C2410C;--win:#15803D;--loss:#DC2626;--pending:#B45309;--text:#292524;--muted:#78716C;--line:#2925241A;--line-strong:#29252433;}
 }
 
 header[data-testid="stHeader"] {
@@ -1224,8 +1220,7 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
 .brand-ball { width:26px; height:26px; flex-shrink:0; }
 .brand-tagline { color:var(--muted); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
 .hero {
-  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem 2rem;
-  align-items:center; padding:2.8rem 0 1.5rem;
+  display:block; padding:2.8rem 0 1.5rem;
 }
 .hero-copy { min-width:0; }
 .hero-kicker, .eyebrow {
@@ -1345,7 +1340,7 @@ button, input, select, textarea, .stButton button, [data-baseweb="tab"], [data-b
   box-shadow:none; background:transparent; border:0; padding:0;
 }
 [data-baseweb="tab"] { border-radius:999px !important; }
-[data-baseweb="tab"][aria-selected="true"] { background:var(--text) !important; border-color:var(--text) !important; }
+[data-baseweb="tab"][aria-selected="true"] { background:var(--primary) !important; border-color:var(--primary) !important; }
 [data-baseweb="tab"][aria-selected="true"] p { color:var(--bg) !important; }
 .stButton button, [data-testid="stMetric"], [data-testid="stExpander"], .stAlert, [data-testid="stAlert"] {
   border-radius:16px !important;
@@ -2594,11 +2589,10 @@ B2B_MAP = b2b_set(df_ana)
 a_venir = df_ana[df_ana.apply(lambda r: is_not_started(r, games_meta), axis=1)].drop_duplicates(["Date", "Match"])
 n_next = int((a_venir["Date"] == a_venir["Date"].min()).sum()) if len(a_venir) else 0
 st.markdown(
-    f"<nav class='brand'><span class='brand-identity'>{BRAND_BALL}<span>PRONOS<b>/</b>NBA</span></span>"
-    "<span>Stats + Kelly + Forme</span></nav>"
+    "<nav class='brand'><span>PRONOS<b>/</b>NBA</span><span>Stats + Kelly + Forme</span></nav>"
     f"<header class='hero'><div class='hero-copy'><span class='hero-kicker'>PRONOS NBA · TABLEAU DE BORD</span>"
-    "<h1>Nombre de matchs dans la soirée <em>({n_next})</em></h1>"
-    "<p>Le bilan de tes pronostics, les probabilités et la prochaine soirée — dans un tableau de bord lisible.</p></div>{HERO_SCENE}"
+    "<h1>Matchs du soir <em>({n_next})</em></h1>"
+    "<p>Le bilan de tes pronostics, les probabilités et la prochaine soirée — dans un tableau de bord lisible.</p></div>"
     "<div class='warn'><strong>Les paris comportent des risques.</strong> "
     "Les cotes sont construites pour avantager les bookmakers sur la durée. Ici, c'est un projet de statistiques, pas des conseils. "
     "Les cotes et les blessures sont datées de ce matin : vérifie-les avant de miser. Ne mise jamais l'argent dont tu as besoin. Besoin d'aide : Joueurs Info Service, 09 74 75 13 13.</div></header>",
@@ -2606,8 +2600,8 @@ st.markdown(
 )
 col_f, col_tz, col_th, _ = st.columns([1, 1.4, 1, 2], vertical_alignment="bottom")
 theme = col_th.selectbox("Thème", ["Auto", "Clair", "Sombre"], key="theme")
-LIGHT = "--bg:#F7F4F8;--card:#FFFFFF;--card-2:#F4F0F7;--surface:#E9E2EE;--primary:#5B3A8E;--home-bar:#6D4AA2;--home-text:#43187A;--away-bar:#B85A50;--away-text:#8F3D35;--win:#4F7A5A;--loss:#A34A4A;--pending:#9A6A2A;--text:#241B2E;--muted:#6E6258;--line:#241B2E1A;--line-strong:#241B2E33"
-DARK = "--bg:#171419;--card:#211C24;--card-2:#1B171F;--surface:#2C2530;--primary:#8B6FC0;--home-bar:#8C82D8;--home-text:#E2DDF4;--away-bar:#D98A8A;--away-text:#F0C4CC;--win:#8FBC9A;--loss:#D98A8A;--pending:#D0B27A;--text:#F1E9E2;--muted:#B7A99A;--line:#F1E9E21F;--line-strong:#F1E9E233"
+LIGHT = "--bg:#FFF9F2;--card:#FFFFFF;--card-2:#FFF3E6;--surface:#F3E8DA;--primary:#7C3AED;--home-bar:#7C3AED;--home-text:#5B21B6;--away-bar:#F97316;--away-text:#C2410C;--win:#15803D;--loss:#DC2626;--pending:#B45309;--text:#292524;--muted:#78716C;--line:#2925241A;--line-strong:#29252433"
+DARK = "--bg:#1C1425;--card:#2A1D35;--card-2:#241830;--surface:#3A2948;--primary:#C4B5FD;--home-bar:#A78BFA;--home-text:#EDE9FE;--away-bar:#FB923C;--away-text:#FFEDD5;--win:#86EFAC;--loss:#FCA5A5;--pending:#FCD34D;--text:#FFF7ED;--muted:#D6C9D8;--line:#FFF7ED1F;--line-strong:#FFF7ED33"
 if theme != "Auto":
     st.markdown(f"<style>:root{{{LIGHT if theme == 'Clair' else DARK}}}</style>", unsafe_allow_html=True)
 with col_tz:
@@ -2710,19 +2704,6 @@ def verdict_html(date: str, match: str) -> str:
             f"<strong>{html.escape(b['pari'])}</strong>, cote {b['mini']:.2f} minimum</div>")
 
 
-def tug_html(prob: float, side: str, teams: list[str]) -> str:
-    """Barre de % : le ballon roule vers le panier de l'équipe favorite."""
-    if pd.isna(prob) or side == "Inconnu":
-        return ""
-    home = float(np.clip(prob if side == "Domicile" else 100 - prob, 0, 100))
-    mot = "Équilibre serré" if abs(home - 50) < 8 else ("Avantage net" if abs(home - 50) < 22 else "Forte domination")
-    # le ballon marque la frontière entre les deux probabilités
-    away = 100 - home
-    label = f"Domicile : {home:.0f}% · Extérieur : {away:.0f}%"
-    return (f"<div class='court' style='--p:{home:.0f}%' title='{label}' aria-label='{label}'>{HOOP}<div class='track'><div class='fill'></div>"
-            f"<div class='bball'>{BALL}</div></div><span class='flip'>{HOOP}</span></div><div class='mot'>{mot}</div>")
-
-
 def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
                       default_open: bool = False, delay_idx: int = 0) -> str:
     match = _text(row.get("Match"))
@@ -2745,7 +2726,7 @@ def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
         f"<article class='poster match-card {extra_class}' style='animation-delay:{min(delay_idx * .07, .6):.2f}s'>"
         f"<div class='p-top'><span>{head}{html.escape(when)}</span><span>{game_badges_html(row, B2B_MAP)}</span></div>"
         f"<div class='duel'>{halves[0]}<i>vs</i>{halves[1]}</div>"
-        f"<div class='match-prob-label'>Probabilités du modèle</div>{tug_html(prob, side, teams)}"
+        f"<div class='match-prob-label'>Probabilités du modèle</div>{prob_bar_html(row)}"
         f"{verdict_html(_text(row.get('Date')), match)}"
         f"<details class='card-drawer'{' open' if default_open else ''}><summary>Détails du match</summary>"
         f"<div class='drawer-body'>{diff_block_html(row)}{odds_block_html(row)}"
@@ -2759,7 +2740,7 @@ def render_match_card(row: pd.Series, extra_class: str = "", label: str = "",
 # ==============================================================================
 # ONGLETS
 # ==============================================================================
-tab_results, tab_today, tab_bets, tab_perf = st.tabs(["Résultats", "Matchs", "Paris ou Kelly", "Rendement"])
+tab_today, tab_results, tab_bets, tab_perf = st.tabs(["Matchs du soir", "Résultats", "Paris ou Kelly", "Rendement"])
 
 VERDICT = verdicts()
 
